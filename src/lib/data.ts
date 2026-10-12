@@ -90,6 +90,11 @@ const homeData: HomeDataItem[] = [
     btnLink: "/about",
   },
   {
+    image: schoolLogo,
+    title: "British Council to Visit AgroSolar Technopreneurship and Innovation Centre (ASTIC) Project",
+    btnLink: "/recent-news",
+  },
+  {
     image: phdDefense2026a,
     title: "Department of Chemistry Celebrates Outstanding Postgraduate Research Achievements",
     btnLink: "/recent-news",
