@@ -312,6 +312,19 @@ export interface recentNewsTypes {
 
 export const recentNews: recentNewsTypes[] = [
   {
+    date: "October 15, 2026",
+    title:
+      "British Council to Visit AgroSolar Technopreneurship and Innovation Centre (ASTIC) Project",
+    description: [
+      "Members of staff of the Department of Chemistry, University of Uyo, are invited to the forthcoming visit of representatives of the British Council to the University of Uyo in connection with the AgroSolar Technopreneurship and Innovation Centre (ASTIC) Project.",
+      "ASTIC is an interdisciplinary innovation and research hub established to develop, demonstrate, and commercialise sustainable, solar-powered technologies that address agricultural and post-harvest challenges in Nigeria. The centre integrates Science, Technology, Engineering, Agriculture, Entrepreneurship and Innovation (STEAEI) to transform research ideas into practical solutions for farmers, traders, entrepreneurs, industries, and communities.",
+      "The visit is scheduled for Thursday, 15 October 2026, at 9:30 a.m., at the University of Uyo / ASTIC Project Site. Staff members are encouraged to be present at the venue on or before 9:15 a.m. The programme will feature British Council project monitoring, interaction, and inspection, with focus areas covering research and innovation, entrepreneurship, sustainability, and university-industry / community engagement.",
+      "The visit is an important opportunity to showcase the progress, achievements, innovations, and institutional impact of the AgroSolar Project, and to engage British Council representatives on the project's objectives, implementation, and future sustainability. Staff are kindly requested to attend and participate actively in the interactive session, as their presence will demonstrate the Department's commitment to supporting research, innovation, entrepreneurship, sustainability, and university-industry/community engagement.",
+      "The invitation was extended by Dr. Itoro Esiet Udo, Principal Investigator of the ASTIC Project, Department of Chemistry, University of Uyo. Kind attendance and support will be highly appreciated."
+    ],
+    pictures: [schoolLogo],
+  },
+  {
     date: "August 7, 2026",
     title: "Five Postgraduate Students Successfully Defend Their Theses and Dissertations",
     description: [
