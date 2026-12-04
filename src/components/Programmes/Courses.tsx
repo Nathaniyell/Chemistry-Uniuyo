@@ -24,6 +24,7 @@ import {
   environmentalPhdCourseTwo,
   industrialPhdCourseOne,
   industrialPhdCourseTwo,
+  inorganicPhdCourseOne,
   inorganicPhdCourseTwo,
   organicPhdCourseOne,
   organicPhdCourseTwo,
@@ -40,6 +41,7 @@ import {
   environmentalMscCourseTwo,
   industrialMscCourseOne,
   industrialMscCourseTwo,
+  inorganicMscCourseOne,
   inorganicMscCourseTwo,
   mscCourseThreeToSix,
   organicMscCourseOne,
@@ -150,7 +152,7 @@ export default function Courses({ Icon, heading, type = "bsc" }: CoursesProps) {
             : level300coursesSecond
         }
         thirdSemesterArray={
-          type === "phd" || type === "msc"
+          type === "phd"
             ? phdCourseThreeToSix
             : type === "msc"
             ? mscCourseThreeToSix
@@ -166,9 +168,9 @@ export default function Courses({ Icon, heading, type = "bsc" }: CoursesProps) {
         }
         firstSemesterArray={
           type === "phd"
-            ? inorganicPhdCourseTwo
+            ? inorganicPhdCourseOne
             : type === "msc"
-            ? inorganicMscCourseTwo
+            ? inorganicMscCourseOne
             : level400courses
         }
         secondSemesterArray={
