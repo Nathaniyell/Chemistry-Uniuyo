@@ -3,9 +3,7 @@ import staffData, { type Lecturer } from "./lecturersData";
 import { RANK_GROUPS, type RankKey } from "./staffRanks";
 import { TEACHING_STAFF_PATH, getLecturerHref, slugify } from "./staffPaths";
 
-export { TEACHING_STAFF_PATH, getLecturerHref, slugify };
-
-export { RANK_GROUPS, type RankKey };
+export { TEACHING_STAFF_PATH, getLecturerHref, type RankKey };
 
 /**
  * Single source of truth for everything derived from `lecturersData`.
@@ -83,6 +81,10 @@ export function getRank(lecturer: Lecturer): { key: RankKey; label?: string } {
 /** Headline leadership roles (HOD, Dean, Director…), set explicitly in the data. */
 export const getPositions = (lecturer: Lecturer) => (lecturer.positions ?? []).filter(Boolean);
 
+/** The current Head of Department: whoever has a "Head, Department…" entry in `positions`. */
+export const getHeadOfDepartment = () =>
+  staffData.find((l) => getPositions(l).some((p) => /^head, department/i.test(p)));
+
 export const getResearchAreas = (lecturer: Lecturer) =>
   lecturer.researchAreas.map((a) => a.trim()).filter(Boolean);
 
@@ -144,5 +146,4 @@ export function getAdjacentLecturers(lecturer: Lecturer) {
   };
 }
 
-export { staffData };
 export type { Lecturer };
