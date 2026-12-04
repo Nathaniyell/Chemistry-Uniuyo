@@ -1,9 +1,6 @@
 export { allResources } from "./resources";
 export { recentNews } from "./RecentNews";
 export {
-  default as homeData,
-  homeStaffData,
-  studentsData,
   level100courses,
   level200courses,
   level300courses,
