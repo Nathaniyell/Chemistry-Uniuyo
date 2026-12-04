@@ -301,13 +301,27 @@ import phdDefense2026b from "@/public/images/2026-phd-defense2.jpg";
 import gccCertificate from "@/public/images/GCC Certificate - University of Uyo_page-0001.jpg";
 
 
+export interface NewsAttachment {
+  /** Button text, e.g. "Download academic calendar". */
+  label: string;
+  /** A file in /public (e.g. "/academic-calendar.pdf") or an external URL. */
+  href: string;
+}
+
 export interface recentNewsTypes {
   title: string;
+  /** Paragraphs. Text in "double quotes" is emphasised; a paragraph may contain a <ul>…</ul> list. */
   description: string[];
   pictures: StaticImageData[];
+  /** "Month D, YYYY" or "Month YYYY". */
   date: string;
+  /** "student" also lists the story on the Students page. */
   tag?: string;
   writtenBy?: string;
+  /** Optional fixed URL slug. Set it before editing a published title so the old link keeps working. */
+  slug?: string;
+  /** Downloads or links shown under the story. */
+  attachments?: NewsAttachment[];
 }
 
 export const recentNews: recentNewsTypes[] = [
@@ -721,6 +735,7 @@ export const recentNews: recentNewsTypes[] = [
   {
     date: "April 02, 2025",
     title: "UNIUYO Releases New Guidelines for CBT Exam Registration",
+    attachments: [{ label: "Download updated exam timetable", href: "/2024-2025 FIRST SEMESTER EXAM TIMETABLE-Updated.pdf" }],
     description: [
       "The University of Uyo has officially released updated guidelines for online registration for CBT-mode examinations for the First Semester of the 2024/2025 academic session. This update, approved by the Vice Chancellor, Professor Nyaudoh Ndaeyo, becomes effective from Monday, March 31, 2025.",
 
@@ -776,6 +791,7 @@ export const recentNews: recentNewsTypes[] = [
   {
     date: "February, 2025",
     title: "CBT Registration for CHM 111 and CHM 117",
+    attachments: [{ label: "Register for the CBT", href: "https://cbt.chemistry.uniuyo.edu.ng" }],
     description: [
       "The Department of Chemistry, University of Uyo, has launched its CBT Registration Platform for CHM 111 and CHM 117 examinations. All students taking these courses must complete their registration on the platform to be eligible to sit for the exams.",
       "Important Guidelines:",
@@ -846,6 +862,7 @@ export const recentNews: recentNewsTypes[] = [
     date: "February, 2025",
     tag: "student",
     title: "Chemistry Department organizes makeup practicals for new students",
+    attachments: [{ label: "Download make-up practicals schedule", href: "/CHM117-lecture-schedule.docx" }],
     description: [
       "The Department of Chemistry has organized make-up practical sessions for newly admitted students to ensure they meet all laboratory requirements. These sessions are designed to help students who missed earlier practical classes.",
 
@@ -860,6 +877,7 @@ export const recentNews: recentNewsTypes[] = [
     tag: "student",
     title:
       "School Management Approves Academic Calendar for 2023/2024 and 2024/2025 Academic Sessions for Year one and Two Students",
+    attachments: [{ label: "Download approved academic calendar", href: "/approved-academic-calender-2025.pdf" }],
     description: [
       "The management of the university has officially approved the academic calendar for the 2023/2024 and 2024/2025 academic sessions for Year one and Year two students. According to the released schedule, lectures commences on Wednesday, 8th January, 2025.",
       "Orientation excercise for the new students (Year one and Year two) will ensue for 1 week between January 27th and January 31st 2025",
@@ -876,6 +894,7 @@ export const recentNews: recentNewsTypes[] = [
     tag: "student",
     title:
       "Department of Chemistry releases lecture schedule for General Chemistry I",
+    attachments: [{ label: "Download lecture schedule", href: "/chm111-lecture-schedule.pdf" }],
     description: [
       "The Department of Chemistry has officially released the lecture schedule for CHM111: General Chemistry 1 for 100-level students. This foundational course serves as an essential introduction to the principles of chemistry, equipping students with the knowledge required for their academic journey in the sciences.",
       "\nThe schedule has been structured to ensure maximum engagement and optimal learning. Students are encouraged to familiarize themselves with the timetable and plan accordingly.",
@@ -897,7 +916,7 @@ export const recentNews: recentNewsTypes[] = [
   },
   {
     date: "November, 2024",
-    tag: "",
+    
     title:
       "Professor Edu Inam Highlights Financial Imperatives for Advancing Circular Water Management at IDWS Panel",
     description: [
@@ -911,7 +930,7 @@ export const recentNews: recentNewsTypes[] = [
   },
   {
     date: "November, 2024",
-    tag: "",
+    
     title:
       "Professor Edu Inam Invited as Panelist at IDWS Conference 2024 in Saudi Arabia",
     description: [
@@ -1107,6 +1126,7 @@ export const recentNews: recentNewsTypes[] = [
     date: "September, 2024",
     title:
       "School Management Approves Academic Calendar for 2023/2024 and 2024/2025 Academic Sessions",
+    attachments: [{ label: "Download academic calendar", href: "/academic-calendar.pdf" }],
     description: [
       "The management of the university has officially approved the academic calendar for the 2023/2024 and 2024/2025 sessions. According to the released schedule, academic activities for the first semester will begin on Monday October 7, 2024.",
 
@@ -1352,7 +1372,7 @@ export const recentNews: recentNewsTypes[] = [
     tag: "student",
   },
   {
-    date: "Februaury, 2024",
+    date: "February, 2024",
     title:
       "The Department of Chemistry Bids Farewell to her Renowned Professors",
     description: [
@@ -1424,7 +1444,7 @@ export const recentNews: recentNewsTypes[] = [
     ],
   },
   {
-    date: "Februaury, 2023",
+    date: "February, 2023",
     title:
       "Chemistry student elected as first Students' Union President from Faculty of Science",
     description: [
