@@ -114,9 +114,7 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden bg-white leading-normal">
       {/* ---------------- Hero ---------------- */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white">
-        <div className="pointer-events-none absolute -left-32 top-1/3 size-[28rem] rounded-full bg-blue-500/20 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-secondary/25 blur-3xl" aria-hidden />
+      <section className="relative overflow-hidden bg-blue-900 text-white">
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-8 lg:py-24">
           <div>
