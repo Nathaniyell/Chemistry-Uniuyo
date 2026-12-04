@@ -4,7 +4,6 @@ import {
   ClockIcon,
   BookOpenIcon,
 } from "@heroicons/react/16/solid";
-import { GiPaper } from "react-icons/gi";
 import { MdScience } from "react-icons/md";
 import { PiGraduationCapBold } from "react-icons/pi";
 import { SiMinds } from "react-icons/si";
