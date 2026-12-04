@@ -1,57 +1,36 @@
-import { Lecturers } from "@/components";
-import { recentNews } from "@/lib";
-import { truncateWords } from "@/utils/truncateWords";
+import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components";
+import NewsDirectory from "@/components/News/NewsDirectory";
+import { getNewsCards } from "@/lib/news";
 
-const createSlug = (title: string): string => {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "") // Remove special characters except spaces and hyphens
-    .replace(/\s+/g, "-") // Replace spaces with hyphens
-    .replace(/-+/g, "-") // Replace multiple hyphens with single hyphen
-    .trim();
+export const metadata: Metadata = {
+  title: "News and Events",
+  description:
+    "The latest news, announcements, achievements and events from the Department of Chemistry, University of Uyo.",
+  alternates: { canonical: "/recent-news" },
 };
 
-const page = () => {
+export default function NewsPage() {
+  const news = getNewsCards();
+
   return (
-    <main className="min-h-screen">
-      <section className="bg-gradient-to-b from-blue-50 to-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="py-12 md:py-16 px-4 text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-blue-950 mb-8">
-              News and Events
-            </h1>
-            <p className="max-w-3xl mx-auto text-gray-600 text-lg">
-              Stay updated with the latest happenings, achievements, and events from the Department of Chemistry, University of Uyo.
-            </p>
+    <main className="min-h-screen bg-slate-50">
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white">
+        <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-secondary/20 blur-3xl" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-6 sm:px-6 lg:px-8 lg:pb-16">
+          <div className="[&_a]:!text-blue-100 [&_nav]:!mt-0 [&_ol]:!px-0 [&_svg]:!text-blue-300">
+            <Breadcrumbs array={[{ title: "News", href: "/recent-news" }]} />
           </div>
+          <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-orange-300">Department of Chemistry</p>
+          <h1 className="mt-2 text-4xl font-bold leading-tight md:text-5xl">News and Events</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-blue-100">
+            Achievements, announcements and events from across the department: defences, awards, visits, notices
+            and student life.
+          </p>
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 gap-y-20 md:gap-x-14 md:gap-y-10 lg:gap-y-4 lg:gap-x-20">
-          {recentNews.map(({ title, pictures, date, description }, index) => {
-            return (
-              <div key={index}>
-                <Lecturers
-                  name={truncateWords(title, 10)}
-                  image={pictures[0]}
-                  href={`/recent-news/${createSlug(title)}`}
-                  date={date}
-                  dateStyle="text-primary"
-                  readMore
-                  readMoreLink={`/recent-news/${createSlug(title)}`}
-                  cardContainerStyle="md:pb-4"
-                  cardBodyStyle="p-4 border shadow h-full"
-                  cardImgContainerStyle="filter-none"
-                  cardTitleStyle="text-2xl"
-                />
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <NewsDirectory news={news} />
     </main>
   );
-};
-
-export default page;
+}
