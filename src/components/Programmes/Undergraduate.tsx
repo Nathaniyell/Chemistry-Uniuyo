@@ -5,9 +5,7 @@ import { Courses, OurStudent } from ".";
 import {
   AcademicCapIcon,
   ClockIcon,
-  UserGroupIcon,
 } from "@heroicons/react/16/solid";
-import { studentsData } from "@/lib";
 
 export default function Undergraduate() {
   return (
@@ -24,14 +22,6 @@ export default function Undergraduate() {
         heading={`Undergraduate courses`}
         type="undergraduate"
       />
-
-      {/* <section className="max-w-screen-xs">
-        <OurStudent
-          Icon={UserGroupIcon}
-          heading="meet our students"
-          array={studentsData}
-        />
-      </section> */}
     </section>
   );
 }
