@@ -310,17 +310,12 @@ export interface NewsAttachment {
 
 export interface recentNewsTypes {
   title: string;
-  /** Paragraphs. Text in "double quotes" is emphasised; a paragraph may contain a <ul>…</ul> list. */
   description: string[];
   pictures: StaticImageData[];
-  /** "Month D, YYYY" or "Month YYYY". */
-  date: string;
-  /** "student" also lists the story on the Students page. */
+  date: string;  
   tag?: string;
   writtenBy?: string;
-  /** Optional fixed URL slug. Set it before editing a published title so the old link keeps working. */
   slug?: string;
-  /** Downloads or links shown under the story. */
   attachments?: NewsAttachment[];
 }
 
