@@ -43,13 +43,10 @@ export default function Card({
 
   const [copied, setCopied] = React.useState("copy");
 
-  const currentPage = searchParams.get("currentPage") || 1;
-
   const q_author = searchParams.get("author");
   const q_desc = searchParams.get("desc");
   const q_published = searchParams.get("published");
   const q_title = searchParams.get("title");
-  const filterValue = searchParams.get("filterby");
   const isOpen = searchParams.get("isOpen");
 
   const copyText = `${q_author}. (${q_published}). ${q_title}. ${q_desc}.`;
@@ -64,24 +61,6 @@ export default function Card({
     }
 
     setTimeout(() => setCopied("copy"), 4000);
-  };
-
-  const handleButtonClick = (a: string, d: string, p: string, t: string) => {
-    searchParams.has("filterby")
-      ? router.push(
-          `?filterby=${filterValue}&isOpen=true&author=${a.split(" ")[1]} ${a
-            .split(" ")[2]
-            .slice(-a.length, 1)}&desc=${d.substring(0, 50).trim()}&published=${
-            p.split("-")[2]
-          }&title=${t}&currentPage=${currentPage}`
-        )
-      : router.push(
-          `?isOpen=true&author=${a.split(" ")[1]} ${a
-            .split(" ")[2]
-            .slice(-a.length, 1)}&desc=${d.substring(0, 80).trim()}&published=${
-            p.split(" ")[1]
-          }&title=${t}&currentPage=${currentPage}`
-        );
   };
 
   return (
