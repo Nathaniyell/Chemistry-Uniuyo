@@ -1,330 +1,444 @@
-"use client";
-import React from "react";
-import { Autoplay, Pagination, EffectFade, Navigation } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/effect-fade";
-import { useMediaQuery } from "react-responsive";
 import Image from "next/image";
-import godwinEbong from "@/public/images/teachingstaff/Dr. Ebong2.jpg";
-import homeData, { homeStaffData } from "@/lib/data";
-import { getLecturerHref } from "@/lib/staffPaths";
-import { HomepageSlider, RouteLinkBtn } from "@/components";
-import HomeSections from "@/components/HomeSections";
-import Lecturers from "@/components/Lecturers";
 import Link from "next/link";
-import News from "@/components/News/News";
-import HomeResearchSlider from "@/components/HomeResearchSlider";
+import ResourcesCta from "@/components/ResourcesCta";
+import clsx from "clsx";
+import type { IconType } from "react-icons";
+import {
+  HiAcademicCap,
+  HiArrowRight,
+  HiArrowUpRight,
+  HiBeaker,
+  HiCalendarDays,
+  HiComputerDesktop,
+  HiGlobeEuropeAfrica,
+  HiSun,
+  HiUserGroup,
+} from "react-icons/hi2";
+import heroImage from "@/public/images/chemistry_lab/cecilia1.jpg";
+import NewsCard from "@/components/News/NewsCard";
+import StaffCard from "@/components/staff/StaffCard";
+import { getNewsCards } from "@/lib/news";
+import { publications } from "@/lib/research";
+import { HOD_WELCOME } from "@/lib/department";
+import {
+  getDisplayName,
+  getHeadOfDepartment,
+  getLecturerHref,
+  getProfileImage,
+  getStaffDirectory,
+} from "@/lib/lecturers";
+
+/* ------------------------------------------------------------------ */
+/* Content that only lives on the homepage                             */
+/* ------------------------------------------------------------------ */
+
+/** Editorial pick for "Meet our staff": same four people as before, now read from lecturersData. */
+const FEATURED_STAFF = ["emmanuel-essien", "helen-etuk", "solomon-shaibu", "ini-umoren"];
+
+const REASONS: { title: string; content: string; icon: IconType; href?: string }[] = [
+  {
+    title: "Experienced, supportive staff",
+    content:
+      "Award-winning academics who are committed to guiding students through every stage of their studies.",
+    icon: HiAcademicCap,
+    href: "/staff/teaching-staff",
+  },
+  {
+    title: "Well-equipped research facilities",
+    content:
+      "A newly commissioned Chemistry Research Laboratory and instrumentation for advanced, innovative research.",
+    icon: HiBeaker,
+    href: "/resources",
+  },
+  {
+    title: "Modern e-resources",
+    content: "Access to current e-resources through the university library to support study and research.",
+    icon: HiComputerDesktop,
+    href: "/resources",
+  },
+  {
+    title: "International collaborations",
+    content:
+      "MOUs with institutions and research centres abroad, enabling exchange programmes and joint research.",
+    icon: HiGlobeEuropeAfrica,
+  },
+  {
+    title: "Active student associations",
+    content:
+      "SCSN for undergraduates, GRASA for graduate students, and an International Student Chapter of the American Chemical Society.",
+    icon: HiUserGroup,
+    href: "/students",
+  },
+  {
+    title: "Peaceful, serene environment",
+    content: "A tranquil and safe campus setting that is conducive to learning and research.",
+    icon: HiSun,
+  },
+];
+
+const PROGRAMMES = [
+  {
+    level: "Undergraduate",
+    degree: "B.Sc. Chemistry",
+    summary:
+      "A four-year programme building a strong foundation in chemical principles, laboratory technique and practical application.",
+    href: "/programmes/undergraduate",
+    tags: ["4 years", "Laboratory-based", "SIWES placement"],
+  },
+  {
+    level: "Postgraduate",
+    degree: "M.Sc. & Ph.D.",
+    summary:
+      "Research degrees with specialisations in Industrial, Environmental, Physical, Organic, Inorganic and Analytical Chemistry.",
+    href: "/programmes/postgraduate",
+    tags: ["6 specialisations", "Research-led", "Supervised theses"],
+  },
+];
+
+/* ------------------------------------------------------------------ */
 
 export default function Home() {
-  const isMobile = useMediaQuery({ query: "(max-width: 700px)" });
-  const isMedium = useMediaQuery({ query: "(min-width: 701px)" });
-  // const headOfDepartment = [
-  //   { title: "prof1", src: godwinEbong },
-  //   { title: "prof2", src: godwinEbong },
-  // ];
-  const whyStudyChemistry = [
-    {
-      title: "Experienced Staff",
-      content:
-        "Our faculty members are distinguished professionals who have received numerous awards for their contributions to the field of chemistry.",
-      link: "/staff/teaching-staff",
-    },
-    {
-      title: "Peaceful and Serene Environment",
-      content:
-        "Our campus provides a tranquil and safe setting conducive to learning and research.",
-    },
-    {
-      title: "Dedicated and Friendly Staff Members",
-      content:
-        "Our staff is committed to supporting and guiding students through their academic journey.",
-      link: "/staff/teaching-staff",
-    },
-    {
-      title: "Well-Equipped Research Facilities",
-      content:
-        "We offer research facilities to support studies and innovative research projects. Our research centre aims to offer state-of-the-art research and innovation infrastructure for advanced work.",
-      link: "/resources",
-    },
-    {
-      title: "Modern E-Resources",
-      content:
-        "We provide access to the latest e-resources in the university library to enhance study and research capabilities.",
-      link: "/resources",
-    },
-    {
-      title: "International Collaborations",
-      content:
-        "We have established MOUs with institutions and research centers abroad, facilitating exchange programs and collaborative research opportunities.",
-    },
-    {
-      title: "Active Student Associations",
-      content:
-        "We boast a vibrant community with professional associations such as the Student Chemical Society of Nigeria (SCSN) for undergraduates, the Graduate Student Association (GRASA) for graduate students, and an International Student Chapter of the American Chemical Society (ACS) open to all students.",
-      link: "/students",
-    },
-  ];
+  const directory = getStaffDirectory();
+  const featuredStaff = FEATURED_STAFF.map((slug) => directory.find((s) => s.slug === slug)).filter(
+    (s): s is NonNullable<typeof s> => Boolean(s)
+  );
+  const professors = directory.filter((s) => s.rankKey === "professor").length;
+  const units = new Set(directory.map((s) => s.unit)).size;
+
+  // Read from the staff data, so the homepage updates when the HOD changes.
+  const hod = getHeadOfDepartment();
+
+  const [latest, ...moreNews] = getNewsCards(5);
+  const research = publications.slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
-      {/* Hero Section */}
-      <section className="relative">
-        <Swiper
-          centeredSlides
-          loop
-          autoHeight={true}
-          autoplay={{
-            delay: 3000,
-            pauseOnMouseEnter: true,
-            disableOnInteraction: true,
-          }}
-          navigation={!isMobile}
-          modules={[Autoplay, Pagination, Navigation]}
-          className="w-full h-fit md:h-full"
-        >
-          {homeData.map((item) => {
-            const { title, description, image, greeting, btnLink } = item;
-            return (
-              <SwiperSlide key={title}>
-                <HomepageSlider
-                  bgImage={image}
-                  title={title}
-                  greeting={greeting}
-                  btnLink={btnLink}
-                  description={description}
+    <div className="overflow-x-hidden bg-white leading-normal">
+      {/* ---------------- Hero ---------------- */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white">
+        <div className="pointer-events-none absolute -left-32 top-1/3 size-[28rem] rounded-full bg-blue-500/20 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-secondary/25 blur-3xl" aria-hidden />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-8 lg:py-24">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-300">
+              Faculty of Physical Sciences · University of Uyo
+            </p>
+            <h1 className="mt-4 text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
+              Department of Chemistry
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100">
+              A vibrant hub of scientific inquiry and discovery. Our lecturers and professors, research
+              facilities and dynamic curriculum foster hands-on learning and interdisciplinary collaboration.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/programmes/undergraduate"
+                className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-900/30 transition hover:bg-orange-500"
+              >
+                Explore programmes
+                <HiArrowRight aria-hidden />
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white hover:text-blue-900"
+              >
+                About the department
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20">
+              <Image
+                src={heroImage}
+                alt="A researcher working at a laboratory bench in the Department of Chemistry"
+                fill
+                priority
+                placeholder="blur"
+                sizes="(max-width: 1024px) 100vw, 600px"
+                className="object-cover"
+              />
+            </div>
+
+            {latest && (
+              <Link
+                href={latest.href}
+                className="group relative mx-4 -mt-12 flex items-start gap-3 rounded-2xl bg-white p-4 text-slate-800 shadow-xl transition hover:-translate-y-0.5 sm:absolute sm:-bottom-8 sm:-left-8 sm:mx-0 sm:mt-0 sm:max-w-sm"
+              >
+                <span className="mt-0.5 rounded-full bg-orange-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-orange-700">
+                  Latest
+                </span>
+                <span className="min-w-0">
+                  <span className="line-clamp-2 text-sm font-semibold leading-snug group-hover:text-primary">
+                    {latest.title}
+                  </span>
+                  <span className="mt-1 block text-xs text-slate-500">{latest.date.label}</span>
+                </span>
+              </Link>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Stats ---------------- */}
+      <section aria-label="Department at a glance" className="border-b border-slate-200 bg-white">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 divide-slate-200 px-4 sm:px-6 md:grid-cols-4 md:divide-x lg:px-8">
+          {[
+            { value: directory.length, label: "Academic staff" },
+            { value: professors, label: "Professors" },
+            { value: 3, label: "Degree programmes" },
+            { value: units, label: "Research units" },
+          ].map((s) => (
+            <div key={s.label} className="flex flex-col-reverse px-4 py-8 text-center md:py-10">
+              <dt className="mt-1 text-sm text-slate-500">{s.label}</dt>
+              <dd className="text-3xl font-bold text-blue-950 md:text-4xl">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* ---------------- News ---------------- */}
+      <Section
+        id="news"
+        eyebrow="What's happening"
+        title="News and events"
+        action={{ href: "/recent-news", label: "All news" }}
+        className="bg-slate-50"
+      >
+        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+          {latest && <NewsCard news={latest} />}
+          <ul className="flex flex-col divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">
+            {moreNews.map((n) => (
+              <li key={n.slug}>
+                <Link href={n.href} className="group flex flex-col gap-1.5 py-5">
+                  <span className="flex items-center gap-2 text-xs text-slate-500">
+                    <HiCalendarDays className="size-3.5" aria-hidden />
+                    <time dateTime={n.date.iso}>{n.date.label}</time>
+                    <span aria-hidden>·</span>
+                    {n.category}
+                  </span>
+                  <span className="line-clamp-2 font-semibold leading-snug text-blue-950 group-hover:text-primary">
+                    {n.title}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      {/* ---------------- Welcome from HOD ---------------- */}
+      {hod && (
+        <section className="bg-white py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 md:grid-cols-[300px_1fr] lg:gap-16 lg:px-8">
+            <Link href={getLecturerHref(hod)} className="group relative mx-auto block w-64 md:w-full">
+              <div className="absolute -inset-3 -rotate-2 rounded-3xl bg-orange-100" aria-hidden />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-xl">
+                <Image
+                  src={getProfileImage(hod)}
+                  alt={`Portrait of ${hod.title} ${getDisplayName(hod)}`}
+                  fill
+                  placeholder="blur"
+                  sizes="(max-width: 768px) 256px, 300px"
+                  className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                 />
-              </SwiperSlide>
+              </div>
+            </Link>
+
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-secondary">Welcome from the Head of Department</p>
+              <blockquote className="mt-5 border-l-4 border-primary pl-6 text-lg leading-relaxed text-slate-700 md:text-xl md:leading-9">
+                <p>{HOD_WELCOME[0]}</p>
+              </blockquote>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pl-7">
+                <div>
+                  <p className="font-bold text-blue-950">
+                    {hod.title} {getDisplayName(hod)}
+                  </p>
+                  <p className="text-sm text-slate-500">Head, Department of Chemistry</p>
+                </div>
+                <Link href="/about#welcome" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+                  Read the full welcome <HiArrowRight aria-hidden />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------------- Why study ---------------- */}
+      <Section eyebrow="Why Uniuyo Chemistry" title="Why study chemistry with us?" className="bg-slate-50">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {REASONS.map(({ title, content, icon: Icon, href }) => {
+            const body = (
+              <>
+                <span className="grid size-11 place-items-center rounded-xl bg-blue-50 text-primary ring-1 ring-inset ring-blue-100 transition group-hover:bg-primary group-hover:text-white">
+                  <Icon className="size-6" aria-hidden />
+                </span>
+                <h3 className="mt-5 text-lg font-bold text-blue-950">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{content}</p>
+                {href && (
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                    Learn more <HiArrowRight className="transition group-hover:translate-x-0.5" aria-hidden />
+                  </span>
+                )}
+              </>
+            );
+            const cls = "group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition";
+            return (
+              <li key={title}>
+                {href ? (
+                  <Link href={href} className={clsx(cls, "hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg")}>
+                    {body}
+                  </Link>
+                ) : (
+                  <div className={cls}>{body}</div>
+                )}
+              </li>
             );
           })}
-        </Swiper>
-      </section>
+        </ul>
+      </Section>
 
-      {/* Welcome Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 md:px-6">
-          <div className="flex flex-col md:flex-row gap-12 md:gap-16 items-start">
-            <div className="w-full md:w-1/2 space-y-8">
-              <HomeSections
-                greeting="Welcome note from"
-                title="head of the department"
-                routeLink="/about"
-                readMore={true}
-                animateDirection="left"
-                description={`On behalf of all staff members, I warmly welcome you to the Department of Chemistry at the University of Uyo. Chemistry as the "central science" subject is a fascinating field that we are immensely passionate about at our institution. This discipline offers a unique perspective of the universe, rooted in the fundamental properties and interactions of atoms and molecules. By learning to control chemical processes, we gain the ability to shape the world around us. As a department that drives research and development, studying chemistry with us help to continually push the boundaries of conducting ground-breaking research, and make advancements that improve lives.`}
-              />
-            </div>
+      {/* ---------------- Programmes ---------------- */}
+      <Section eyebrow="Study with us" title="Undergraduate and postgraduate programmes">
+        <div className="grid gap-6 md:grid-cols-2">
+          {PROGRAMMES.map((p, i) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              className={clsx(
+                "group relative flex flex-col overflow-hidden rounded-3xl p-8 transition hover:-translate-y-1 hover:shadow-2xl md:p-10",
+                i === 0 ? "bg-blue-900 text-white" : "bg-orange-50 text-blue-950 ring-1 ring-inset ring-orange-200"
+              )}
+            >
+              <span className={clsx("text-sm font-semibold uppercase tracking-[0.2em]", i === 0 ? "text-orange-300" : "text-secondary")}>
+                {p.level}
+              </span>
+              <h3 className="mt-3 text-3xl font-bold">{p.degree}</h3>
+              <p className={clsx("mt-4 max-w-md leading-relaxed", i === 0 ? "text-blue-100" : "text-slate-600")}>{p.summary}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {p.tags.map((t) => (
+                  <li
+                    key={t}
+                    className={clsx(
+                      "rounded-full px-3 py-1 text-xs font-medium",
+                      i === 0 ? "bg-white/10 text-white ring-1 ring-white/20" : "bg-white text-slate-700 ring-1 ring-orange-200"
+                    )}
+                  >
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold">
+                View programme
+                <HiArrowUpRight className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Section>
 
-            <div className="w-full md:w-1/2 bg-white rounded-lg shadow-lg overflow-hidden">
-              <div className="aspect-[4/3]">
-                {/* <Swiper
-                  effect="fade"
-                  autoplay={{
-                    delay: 3000,
-                    disableOnInteraction: false,
-                  }}
-                  modules={[EffectFade, Autoplay]}
-                  className="h-full"
+      {/* ---------------- Staff ---------------- */}
+      <Section
+        eyebrow="Our people"
+        title="Meet our staff"
+        action={{ href: "/staff/teaching-staff", label: `All ${directory.length} academic staff` }}
+        className="bg-slate-50"
+      >
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredStaff.map((s) => (
+            <li key={s.slug}>
+              <StaffCard staff={s} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* ---------------- Research ---------------- */}
+      <Section
+        eyebrow="Research"
+        title="Recent theses and dissertations"
+        action={{ href: "/research", label: "All research" }}
+      >
+        <ul className="grid gap-6 md:grid-cols-3">
+          {research.map((r) => (
+            <li key={r.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded-full bg-blue-50 px-2.5 py-0.5 font-semibold uppercase text-blue-700 ring-1 ring-inset ring-blue-600/20">
+                  {r.type === "phd" ? "Ph.D." : r.type === "msc" ? "M.Sc." : "B.Sc."}
+                </span>
+                {r.unit && <span className="capitalize text-slate-500">{r.unit} chemistry</span>}
+                <span className="text-slate-400" aria-hidden>·</span>
+                <span className="capitalize text-slate-500">{r.published_at.toLowerCase()}</span>
+              </div>
+              <h3 className="mt-4 line-clamp-4 font-bold leading-snug text-blue-950">{r.title}</h3>
+              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">{r.desc}</p>
+              <dl className="mt-5 space-y-1 border-t border-slate-100 pt-4 text-xs text-slate-500">
+                <div>
+                  <dt className="inline font-semibold text-slate-700">Author: </dt>
+                  <dd className="inline capitalize">{r.author.toLowerCase()}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-slate-700">Supervisor: </dt>
+                  <dd className="inline">{r.supervisor}</dd>
+                </div>
+              </dl>
+              {r.href && (
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-primary hover:underline"
                 >
-                  {headOfDepartment.map((item) => (
-                    <SwiperSlide key={item.title}>
-                      <div className="relative w-full h-full">
-                        <Image
-                          src={item.src}
-                          alt="Prof Edu Inam"
-                          fill
-                          className="object-cover object-top"
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                      </div>
-                    </SwiperSlide>
-                  ))}
-                </Swiper> */}
-                <div className="relative w-full h-full">
-                  <Image
-                    src={godwinEbong}
-                    alt="Prof Godwin Ebong"
-                    fill
-                    className="object-cover object-top"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                </div>
-              </div>
-              <div className="p-6 bg-blue-900 text-white text-center">
-                <h3 className="text-xl font-bold">Professor Godwin Ebong</h3>
-                <p className="text-blue-100 mt-1">Head of Department</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+                  Read the abstract (PDF) <HiArrowUpRight aria-hidden />
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      {/* Why Study Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center space-y-4 mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-blue-900">
-              Why Study Chemistry at University of Uyo?
-            </h2>
-            <div className="w-20 h-1 bg-blue-900/20 mx-auto"></div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto">
-            {whyStudyChemistry.map((item, index) => (
-              <div
-                key={index}
-                className="flex items-start space-x-3 p-4 rounded-lg bg-white hover:bg-blue-50/50 transition-colors duration-200 group"
-              >
-                <span className="w-2 h-2 bg-red-900 rounded-full mt-2.5 shrink-0 animate-pulse duration-200"></span>
-                <div className="space-y-2">
-                  <h3 className="font-semibold text-blue-900 group-hover:text-blue-800">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {item.content}
-                  </p>
-                  {item.link && (
-                    <Link
-                      href={item.link}
-                      className="inline-flex items-center text-sm text-blue-700 hover:text-blue-800 font-medium group/link"
-                    >
-                      Learn more
-                      <svg
-                        className="w-4 h-4 ml-1 transform group-hover/link:translate-x-1 transition-transform duration-200"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M17 8l4 4m0 0l-4 4m4-4H3"
-                        />
-                      </svg>
-                    </Link>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Programs Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-blue-900 mb-8">
-            Undergraduate and Postgraduate Programmes
-          </h2>
-          <p className="text-gray-600 leading-relaxed mb-4">
-            The Department of Chemistry offers a Bachelor of Science (B.Sc)
-            degree in Chemistry at the undergraduate level and Master of Science
-            (M.Sc) and PhD degrees in various specializations including
-            Industrial, Environmental, Physical, Organic, Inorganic, and
-            Analytical Chemistry.
-          </p>
-          <Link
-            href="/programmes/undergraduate"
-            className="inline-flex items-center px-6 py-3 mt-3 text-sm font-medium text-white bg-red-900 rounded-lg hover:bg-red-800 transition-all duration-200 shadow-sm hover:shadow group"
-          >
-            Find out more
-            <svg
-              className="w-5 h-5 ml-2"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </Link>
-        </div>
-      </section>
-
-      {/* Staff Section */}
-      <section className="py-20 bg-blue-900 rounded-tr-xl rounded-tl-xl">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-16">
-            Meet Our Staff
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {homeStaffData.map((staff) => (
-              <div
-                key={staff.name}
-                className="h-full transform hover:-translate-y-1 transition-transform duration-300 capitalize"
-              >
-                <Lecturers
-                  name={staff.name}
-                  image={staff.image}
-                  title={staff.title}
-                  desc={staff.desc}
-                  href={getLecturerHref(staff.name)}
-                  cardTitleStyle="hover:text-orange-500"
-                  cardImgContainerStyle="!aspect-w-4 !aspect-h-5 md:!aspect-h-4"
-                  cardImgStyle="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <RouteLinkBtn
-              href="/staff/teaching-staff"
-              arrow
-              variant="primary"
-              className="inline-flex items-center px-8 py-3 bg-white text-blue-700 shadow-md"
-            >
-              More about our staff
-            </RouteLinkBtn>
-          </div>
-        </div>
-      </section>
-
-      {/* News and Research Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4">
-          {/* Recent News */}
-          <div className="mb-20">
-            <h2 className="text-3xl md:text-4xl font-bold text-blue-900 text-center mb-12">
-              Recent News
-            </h2>
-            <News />
-          </div>
-          <hr />
-          {/* Recent Research */}
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-blue-900 text-center my-12">
-              Recent Research Expeditions
-            </h2>
-            <HomeResearchSlider />
-          </div>
-        </div>
-        {/* Resources Banner */}
-        <div className="bg-blue-900 md:w-[95%] mx-auto rounded-xl p-8 md:p-12 mt-20">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-white md:w-1/2">
-              Explore the Impressive Resources and Facilities of the Department
-              of Chemistry, University of Uyo
-            </h2>
-
-            <RouteLinkBtn
-              href="/resources"
-              variant="primary"
-              className="bg-white !text-center text-blue-700 shadow-md border-none px-8 py-3"
-              arrow
-            >
-              Take tour
-            </RouteLinkBtn>
-          </div>
-        </div>
-      </section>
+      <ResourcesCta />
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+function Section({
+  id,
+  eyebrow,
+  title,
+  action,
+  className,
+  children,
+}: {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  action?: { href: string; label: string };
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className={clsx("py-20", className)} aria-labelledby={id ? `${id}-heading` : undefined}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-secondary">{eyebrow}</p>
+            <h2 id={id ? `${id}-heading` : undefined} className="mt-2 text-3xl font-bold leading-tight text-blue-950 md:text-4xl">
+              {title}
+            </h2>
+          </div>
+          {action && (
+            <Link href={action.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+              {action.label} <HiArrowRight aria-hidden />
+            </Link>
+          )}
+        </div>
+        {children}
+      </div>
+    </section>
   );
 }
