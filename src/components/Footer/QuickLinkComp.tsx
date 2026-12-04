@@ -12,7 +12,7 @@ export default function QuickLinkComp({
 }: QuickLinksProps) {
   return (
     <div className="flex flex-col justify-center item-center gap-1 min-w-[200px] p-2 hover:bg-rgbaBackground transition-all duration-300 rounded-md">
-      <h1 className="text-xl sm:text-2xl font-bold mb-2">{heading}</h1>
+      <h2 className="text-xl sm:text-2xl font-bold mb-2">{heading}</h2>
       {linksArray.map(({ title, href }) => (
         <Link
           key={title}
