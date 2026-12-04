@@ -1,4 +1,4 @@
-import { ElementType, ReactNode } from "react";
+import { ElementType } from "react";
 import { BsChevronDown } from "react-icons/bs";
 import NavLink from "./NavLink";
 import { usePathname } from "next/navigation";
