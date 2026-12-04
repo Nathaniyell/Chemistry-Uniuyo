@@ -44,9 +44,9 @@ export default function Footer() {
 
         <aside className="w-full flex flex-wrap items-start justify-between gap-8 md:gap-5">
           <div className="flex flex-col justify-center item-center gap-2 md:w-1/3 min-w-[200px] p-2 hover:bg-rgbaBackground transition-all rounded-md">
-            <h1 className="text-xl sm:text-3xl font-bold mb-2">
+            <h2 className="text-xl sm:text-3xl font-bold mb-2">
               connect with us
-            </h1>
+            </h2>
             <address className="not-italic w-2/3">
               Faculty of Science Building, Permanent campus, Use Offot.
             </address>
