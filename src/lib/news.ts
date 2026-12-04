@@ -3,7 +3,7 @@ import { recentNews, type recentNewsTypes as NewsEntry } from "./RecentNews";
 import { NEWS_PATH, SITE_URL, createNewsSlug, getNewsHref, getNewsSlug } from "./newsPaths";
 import schoolLogo from "@/public/images/logo.jpg";
 
-export { NEWS_PATH, SITE_URL, createNewsSlug, getNewsHref, getNewsSlug };
+export { NEWS_PATH, SITE_URL, getNewsHref, getNewsSlug };
 export type { NewsEntry };
 
 /* ------------------------------------------------------------------ */
@@ -138,4 +138,3 @@ export function getRelatedNews(item: NewsEntry, count = 3) {
     .map(({ n }) => n);
 }
 
-export { recentNews };
