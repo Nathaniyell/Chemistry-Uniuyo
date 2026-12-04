@@ -73,7 +73,9 @@ export interface Lecturer {
   researchAreas: string[];
   researchCollaborators: ResearchCollaborator[];
   publications: Publication[];
-  researchProjects?: string[]
+  researchProjects?: string[];
+  /** Headline leadership roles shown under the name, e.g. "Head of Department". Optional. */
+  positions?: string[];
 }
 
 const staffData: Lecturer[] = [
@@ -81,6 +83,7 @@ const staffData: Lecturer[] = [
     image: godwinEbong,
     title: "Professor",
     fullName: "godwin ebong",
+    positions: ["Head, Department of Chemistry"],
     email: ["godwinebong@uniuyo.edu.ng"],
     googleScholar: "",
     scopus: "https://www.scopus.com/authid/detail.uri?authorId=16743659700",
@@ -289,6 +292,7 @@ const staffData: Lecturer[] = [
     image: [profInam, eduInam],
     title: "Professor",
     fullName: "edu inam",
+    positions: ["Director, International Centre for Energy and Environmental Sustainability Research"],
     email: ["eduinam@uniuyo.edu.ng", "iceesr@uniuyo.edu.ng"],
     googleScholar:
       "https://scholar.google.com/citations?user=6FeL-4YAAAAJ&hl=en",
@@ -477,6 +481,7 @@ const staffData: Lecturer[] = [
     image: [profBSA2,profAntia, profBSA],
     title: "Professor",
     fullName: "bassey antia",
+    positions: ["Dean, Postgraduate School"],
     email: ["basseyantia@uniuyo.edu.ng"],
     googleScholar: "https://scholar.google.com/citations?user=ctODY1kAAAAJ&hl=en&oi=ao",
     scopus: "https://www.scopus.com/authid/detail.uri?authorId=10339941100",
@@ -885,7 +890,7 @@ const staffData: Lecturer[] = [
   {
     image: uwah,
     title: "Professor",
-    fullName: "emmmanuel uwah",
+    fullName: "emmanuel uwah",
     email: ["emmanueliuwah@uniuyo.edu.ng"],
     googleScholar: "https://scholar.google.com/citations?user=W2Iccb4AAAAJ&hl=en&oi=ao",
     scopus: "https://www.scopus.com/authid/detail.uri?authorId=16743659700",
@@ -1555,7 +1560,7 @@ const staffData: Lecturer[] = [
     image: [ekeminituen],
     title: "Dr.",
     fullName: "ekemini ituen",
-    email: ["ekeminiituen@uniuyo.edu.ng "],
+    email: ["ekeminiituen@uniuyo.edu.ng"],
     googleScholar: "https://scholar.google.com/citations?user=coxyq5kAAAAJ&hl=en&oi=ao",
     scopus: "https://www.scopus.com/authid/detail.uri?authorId=57126213700",
     orcid: "https://orcid.org/0000-0002-6029-523X",
