@@ -13,23 +13,6 @@ export const Main = ({ children }: { children?: React.ReactNode }) => (
   </main>
 );
 
-export const Section = ({
-  className,
-  children,
-}: {
-  className?: string;
-  children?: React.ReactNode;
-}) => (
-  <section
-    className={clsx(
-      "container w-full flex flex-col items-center gap-5 p-4 overflow-hidden",
-      className
-    )}
-  >
-    {children}
-  </section>
-);
-
 export const Div = ({
   className,
   children,
