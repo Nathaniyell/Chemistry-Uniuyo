@@ -9,6 +9,7 @@ import { useMediaQuery } from "react-responsive";
 import Image from "next/image";
 import godwinEbong from "@/public/images/teachingstaff/Dr. Ebong2.jpg";
 import homeData, { homeStaffData } from "@/lib/data";
+import { getLecturerHref } from "@/lib/staffPaths";
 import { HomepageSlider, RouteLinkBtn } from "@/components";
 import HomeSections from "@/components/HomeSections";
 import Lecturers from "@/components/Lecturers";
@@ -264,7 +265,7 @@ export default function Home() {
                   image={staff.image}
                   title={staff.title}
                   desc={staff.desc}
-                  href={`/staff/teaching-staff/${encodeURIComponent(staff.name).replaceAll("%20", "-")}`}
+                  href={getLecturerHref(staff.name)}
                   cardTitleStyle="hover:text-orange-500"
                   cardImgContainerStyle="!aspect-w-4 !aspect-h-5 md:!aspect-h-4"
                   cardImgStyle="object-cover"
