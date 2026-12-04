@@ -46,8 +46,8 @@ export default function NavBar() {
               />
             </Link>
             <span className="font-semibold md:hidden lg:block lg:text-lg xl:text-xl">
-              <h1>Department of Chemistry</h1>
-              <h1>University of Uyo</h1>
+              <span className="block">Department of Chemistry</span>
+              <span className="block">University of Uyo</span>
             </span>
           </div>
 
