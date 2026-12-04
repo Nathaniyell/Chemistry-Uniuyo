@@ -25,8 +25,7 @@ export function CategoryBadge({ category, className }: { category: NewsCardData[
 /** Shown for announcements that have no photos (previously these displayed the logo, stretched). */
 function Placeholder({ category }: { category: NewsCardData["category"] }) {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 text-white">
-      <div className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-secondary/25 blur-2xl" aria-hidden />
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-blue-900 text-white">
       <HiMegaphone className="size-10 text-orange-300" aria-hidden />
       <span className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-100">
         {category === "Students" ? "Student notice" : "Announcement"}
