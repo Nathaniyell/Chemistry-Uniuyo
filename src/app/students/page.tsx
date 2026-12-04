@@ -1,5 +1,5 @@
 "use client";
-import { Header, Lecturers, RouteLinkBtn } from "@/components";
+import { RouteLinkBtn } from "@/components";
 import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useMediaQuery } from "react-responsive";
@@ -14,7 +14,6 @@ import StudentsTable from "@/components/students/StudentsTable";
 import { eighteenSeries, seventeenSeries, sixteenSeries } from "@/lib/undergraduateProject";
 import { useRef } from "react";
 import { truncateWords } from "@/utils/truncateWords";
-import { seventeenSeriesGradList, eighteenSeriesGradList } from "@/lib/graduationList";
 const Page = () => {
     const swiperRef = useRef<any>(null);
     const isLaptop = useMediaQuery({
