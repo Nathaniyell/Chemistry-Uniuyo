@@ -1,7 +1,6 @@
 "use client"; 
 
 import { Button, Main } from "@/components";
-import { useEffect } from "react";
 import { GiBrokenWall } from "react-icons/gi";
 
 export default function Error({
