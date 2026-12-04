@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 
-import { BsArrowBarUp, BsTelephoneForward } from "react-icons/bs";
+import { BsArrowBarUp } from "react-icons/bs";
 import { MdMail } from "react-icons/md";
 import { SiFacebook, SiInstagram, SiTwitter, SiWhatsapp } from "react-icons/si";
 
@@ -50,9 +50,6 @@ export default function Footer() {
             <address className="not-italic w-2/3">
               Faculty of Science Building, Permanent campus, Use Offot.
             </address>
-            {/* <p className="flex items-center gap-2">
-              <BsTelephoneForward /> <span>+1 (2) 345 6789</span>
-            </p> */}
             <p className="flex items-center gap-2 lowercase">
               <MdMail />
               <a
