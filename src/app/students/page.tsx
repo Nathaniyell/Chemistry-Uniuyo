@@ -6,6 +6,7 @@ import { useMediaQuery } from "react-responsive";
 import "swiper/css";
 import "swiper/css/pagination";
 import { recentNews } from "@/lib";
+import { getNewsHref } from "@/lib/newsPaths";
 import Image from "next/image";
 import Link from "next/link";
 import Accordion from "@/components/students/Accordion";
@@ -239,14 +240,14 @@ const Page = () => {
                                 <SwiperSlide key={index}>
                                     <div className="bg-white rounded-xl overflow-hidden shadow hover:shadow-md transition-all duration-300">
                                         <div className="aspect-video relative overflow-hidden">
-                                            <Image
+                                            {item.pictures[0] && <Image
                                                 src={item.pictures[0]}
                                                 alt={item.title}
                                                 fill
                                                 loading="eager"
                                                 className="object-cover transform hover:scale-110 transition-transform duration-300"
                                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                            />
+                                            />}
                                         </div>
                                         <div className="p-6">
                                             <div className="text-sm text-gray-500 mb-2">{item.date}</div>
@@ -254,7 +255,7 @@ const Page = () => {
                                                 {truncateWords(item.title, 10)}
                                             </h3>
                                             <Link
-                                                href={`/recent-news/${item.title.replaceAll(" ", "-")}`}
+                                                href={getNewsHref(item)}
                                                 className="text-blue-600 hover:text-blue-700 font-medium inline-flex items-center"
                                             >
                                                 Read More
