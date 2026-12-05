@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     siteName: 'Chemistry Department, University of Uyo',
     images: [
       {
-        url: "/public/images/logo.jpg",
+        url: "/images/logo.jpg",
         width: 1200,
         height: 630,
         alt: 'Chemistry Department University of Uyo'
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Chemistry Department - University of Uyo',
     description: 'Discover world-class chemistry education at the University of Uyo',
-    images: ['/public/images/logo.jpg'],
+    images: ['/images/logo.jpg'],
   },
   robots: {
     index: true,
