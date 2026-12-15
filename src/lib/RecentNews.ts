@@ -303,6 +303,7 @@ import mgbohOralExam1 from "@/public/images/mgboh-oral-exam1.jpg";
 import mgbohOralExam2 from "@/public/images/mgboh-oral-exam2.jpg";
 import groundwaterDefense1 from "@/public/images/groundwater-defense1.jpg";
 import groundwaterDefense2 from "@/public/images/groundwater-defense2.jpg";
+import ufotEtimDefense from "@/public/images/ufot-etim-defense.jpg";
 
 
 export interface NewsAttachment {
@@ -350,6 +351,34 @@ export const recentNews: recentNewsTypes[] = [
       "The Department warmly congratulates Anietimfon Ime Udoh on this significant academic milestone. Special congratulations also go to the supervisors, Prof. Edu J. Inam and Prof. Helen Etuk, to the Internal Examiner, and to everyone who contributed to the successful completion of the research."
     ],
     pictures: [groundwaterDefense1, groundwaterDefense2],
+    tag: "student",
+  },
+  {
+    date: "November 30, 2026",
+    title: "PhD Candidate Idongesit Nathaniel Ufot Successfully Defends Thesis on Schiff Bases and Their Metal Complexes",
+    description: [
+      "Idongesit Nathaniel Ufot (22/PG/FS/CH/PhD/004), a PhD candidate in the Department of Chemistry, University of Uyo, successfully defended a doctoral thesis on a family of versatile chemical compounds known as Schiff bases on Monday, November 30, 2026.",
+      "The thesis is titled 'Synthesis, Characterisation, Biological and Catalytic Evaluations of Asymmetric Schiff Bases Derived from Diethylenetriamine and Their Metal Complexes.'",
+      "Schiff bases are compounds typically formed when an amine reacts with an aldehyde or a ketone. They bind readily to metal ions, and the resulting metal complexes are widely studied for their biological activity and their ability to speed up chemical reactions. The research covers the preparation and characterisation of these compounds, as well as the evaluation of their biological and catalytic properties.",
+      "The work was supervised by Dr. Nzikahyel Simon and Prof. Atim Johnson.",
+      "The candidate demonstrated commendable academic competence and performed brilliantly before the external and internal examiners and the Postgraduate Representative.",
+      "The Department sincerely congratulates Idongesit Nathaniel Ufot, the supervisors, and everyone who contributed to this achievement. It marks another milestone in the Department's commitment to postgraduate research, academic excellence, and the advancement of scientific knowledge."
+    ],
+    pictures: [ufotEtimDefense],
+    tag: "student",
+  },
+  {
+    date: "November 30, 2026",
+    title: "MSc Candidate Victoria Peter Etim Successfully Defends Dissertation on Plant-Mediated Synthesis of Nanoparticles",
+    description: [
+      "Victoria Peter Etim (22/PG/FS/CH/007), an MSc candidate in the Department of Chemistry, University of Uyo, successfully defended a dissertation on using a plant seed extract to produce metallic oxide nanoparticles on Monday, November 30, 2026.",
+      "The dissertation is titled 'Plant-Mediated Synthesis of Metallic Oxide Nanoparticles Using Seed Extract of Dacryodes edulis: Characterisation, Antimicrobial and Catalytic Studies.'",
+      "Dacryodes edulis is the tree that bears the African pear, known in many parts of Nigeria as ube. In plant-mediated synthesis, natural compounds in a plant extract help to form and stabilise the nanoparticles, which can reduce the need for harsher chemicals. The research covers the characterisation of the nanoparticles, along with studies of their antimicrobial and catalytic properties.",
+      "The work was supervised by Dr. Idongesit B. Anweting and Prof. Helen Etuk.",
+      "The candidate demonstrated commendable academic competence and performed brilliantly before the external and internal examiners and the Postgraduate Representative.",
+      "The Department sincerely congratulates Victoria Peter Etim, the supervisors, and everyone who contributed to this achievement. It marks another milestone in the Department's commitment to postgraduate research, academic excellence, and the advancement of scientific knowledge."
+    ],
+    pictures: [ufotEtimDefense],
     tag: "student",
   },
   {
