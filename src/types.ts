@@ -1,24 +1,3 @@
-export type SectionProps = {
-  filterButtonArray?: string[];
-  isPaginated?: boolean;
-  filterby: string;
-  search: string;
-  currentPage: number;
-  isMainPage?: boolean;
-  cardsArray: CardsArrayType[];
-};
-
-export type CardsArrayType = {
-  title: string;
-  unit?: string;
-  author: string;
-  published_at: string;
-  desc: string;
-  href?: string;
-  supervisor: string;
-  type: "phd" | "msc" | "bsc";
-};
-
 export type SemesterType = {
   semester: "first" | "second" | "third";
   type?: string;
