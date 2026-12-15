@@ -18,7 +18,9 @@ import heroImage from "@/public/images/chemistry_lab/cecilia1.jpg";
 import NewsCard from "@/components/News/NewsCard";
 import StaffCard from "@/components/staff/StaffCard";
 import { getNewsCards } from "@/lib/news";
-import { publications } from "@/lib/research";
+import ThesisCard from "@/components/Research/ThesisCard";
+import { getTheses } from "@/lib/research";
+import { THESES_PATH } from "@/lib/researchPaths";
 import { HOD_WELCOME } from "@/lib/department";
 import {
   getDisplayName,
@@ -109,7 +111,7 @@ export default function Home() {
   const hod = getHeadOfDepartment();
 
   const [latest, ...moreNews] = getNewsCards(5);
-  const research = publications.slice(0, 3);
+  const theses = getTheses().slice(0, 3);
 
   return (
     <div className="overflow-x-hidden bg-white leading-normal">
@@ -357,41 +359,12 @@ export default function Home() {
       <Section
         eyebrow="Research"
         title="Recent theses and dissertations"
-        action={{ href: "/research", label: "All research" }}
+        action={{ href: THESES_PATH, label: "All theses" }}
       >
         <ul className="grid gap-6 md:grid-cols-3">
-          {research.map((r) => (
-            <li key={r.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="rounded-full bg-blue-50 px-2.5 py-0.5 font-semibold uppercase text-blue-700 ring-1 ring-inset ring-blue-600/20">
-                  {r.type === "phd" ? "Ph.D." : r.type === "msc" ? "M.Sc." : "B.Sc."}
-                </span>
-                {r.unit && <span className="capitalize text-slate-500">{r.unit} chemistry</span>}
-                <span className="text-slate-400" aria-hidden>·</span>
-                <span className="capitalize text-slate-500">{r.published_at.toLowerCase()}</span>
-              </div>
-              <h3 className="mt-4 line-clamp-4 font-bold leading-snug text-blue-950">{r.title}</h3>
-              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">{r.desc}</p>
-              <dl className="mt-5 space-y-1 border-t border-slate-100 pt-4 text-xs text-slate-500">
-                <div>
-                  <dt className="inline font-semibold text-slate-700">Author: </dt>
-                  <dd className="inline capitalize">{r.author.toLowerCase()}</dd>
-                </div>
-                <div>
-                  <dt className="inline font-semibold text-slate-700">Supervisor: </dt>
-                  <dd className="inline">{r.supervisor}</dd>
-                </div>
-              </dl>
-              {r.href && (
-                <a
-                  href={r.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-primary hover:underline"
-                >
-                  Read the abstract (PDF) <HiArrowUpRight aria-hidden />
-                </a>
-              )}
+          {theses.map((thesis) => (
+            <li key={thesis.slug}>
+              <ThesisCard thesis={thesis} />
             </li>
           ))}
         </ul>
