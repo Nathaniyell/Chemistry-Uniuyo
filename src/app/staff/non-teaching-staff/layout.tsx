@@ -1,30 +1,20 @@
 import type { Metadata } from "next";
 
-
 export const metadata: Metadata = {
-    title: 'Non Teaching staff',
-
-
-    description: "Meet our dedicated non-teaching staff who support the daily operations and enhance the learning environment of our department. From laboratory, administration to maintenance, our team is committed to ensuring a smooth and productive experience for staff and student of the department of chemistry university of uyo",
-    keywords: [
-        "Non-teaching staff",
-        "University of Uyo",
-        "Department of Chemistry",
-        "Support staff",
-        "Administrative staff",
-        "Laboratory staff",
-    ]
+  title: "Technical and Support Staff",
+  description:
+    "Meet the technologists, laboratory staff and administrators who support teaching and research in the Department of Chemistry, University of Uyo.",
+  keywords: [
+    "Technical staff",
+    "Non-teaching staff",
+    "Laboratory technologists",
+    "Laboratory staff",
+    "University of Uyo",
+    "Department of Chemistry",
+  ],
+  alternates: { canonical: "/staff/non-teaching-staff" },
 };
 
-export default function Page({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
-    return (
-        <>
-            {children}
-
-        </>
-    );
+export default function TechnicalStaffLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

@@ -1,76 +1,54 @@
-"use client";
-import Image from "next/image";
-import { Breadcrumbs, Header } from "@/components";
-import { labStaffData } from "@/lib/labstaffData";
-import { Autoplay, EffectFade } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/effect-fade";
-import placeHolder from "@/public/empty-user.jpg"
-import FramerAnimation from "@/utils/framer-animation";
+import { Breadcrumbs } from "@/components";
+import TechnicalStaffCard from "@/components/staff/TechnicalStaffCard";
+import { labStaffData, type TechnicalStaffGroup } from "@/lib/labstaffData";
 
+const GROUPS: { key: TechnicalStaffGroup; label: string }[] = [
+  { key: "technologists", label: "Technologists" },
+  { key: "laboratory", label: "Laboratory staff" },
+  { key: "research", label: "Research" },
+  { key: "administration", label: "Administration" },
+];
 
-export default function Home() {
+export default function TechnicalStaffPage() {
+  const current = labStaffData.filter((s) => !s.retired);
+
+  const sections = [
+    ...GROUPS.map((g) => ({ ...g, members: current.filter((s) => s.group === g.key) })),
+    { key: "retired", label: "Retired", members: labStaffData.filter((s) => s.retired) },
+  ].filter((s) => s.members.length > 0);
+
   return (
-    <main className="mb-20 overflow-hidden">
-      <Header heading="Technologists and Non-teaching staff" />
-      <Breadcrumbs
-        array={[
-          { title: "Non-teaching Staff", href: `/staff/non-teaching-staff` },
-        ]}
-      />
-      <div className="p-4 md:w-[95%] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-14 md:gap-12">
-        {labStaffData.map((staff) => (
-          <FramerAnimation key={staff.name} className="bg-white md:flex flex-col border shadow rounded-md ">
-            <Swiper
-              spaceBetween={30}
-              effect={"fade"}
-              autoplay={{
-                delay: 2000,
-              }}
-            
-              modules={[EffectFade, Autoplay]}
-              className="flex-1 !overflow-hidden"
-            >
-              {staff.image.length !== 0 ? (
-                staff.image.map((item, index) => (
-                  <SwiperSlide
-                    key={index}
-                  className="size-full grid place-items-center !overflow-hidden"
-                  >
-                    <Image
-                      className="!overflow-hidden"
-                      src={item}
-                      alt={staff.name}
-                      width={360}
-                      height={350}
-                      
-                    />
-                  </SwiperSlide>
-                ))
-              ) : (
-                <SwiperSlide
-                className=""
-              >
-                  <Image
-                  className="mx-auto"
-                    src={placeHolder}
-                    alt="Placeholder"
-                    width={300}
-                    height={350}
-                    
-                  />
-                        </SwiperSlide>
-    
-              )}
-            </Swiper>
-            <div className="p-4 flex flex-col gap-2">
-              <h4 className="text-xl font-semibold">{staff.name}</h4>
-              <p className="text-primary font-[500]">{staff.role}</p>
-              <p className="text-gray-600">{staff.qualifications}</p>
+    <main className="min-h-screen pb-20">
+      <section className="bg-blue-900 text-white">
+        <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pb-16">
+          <div className="[&_a]:!text-blue-100 [&_nav]:!mt-0 [&_ol]:!px-0 [&_svg]:!text-blue-300">
+            <Breadcrumbs array={[{ title: "Technical Staff", href: "/staff/non-teaching-staff" }]} />
+          </div>
+          <h1 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Technical and Support Staff</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-blue-100">
+            The technologists, laboratory staff and administrators who keep the department&apos;s laboratories and
+            offices running.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {sections.map((section) => (
+          <section key={section.key} aria-labelledby={`group-${section.key}`} className="mt-12">
+            <div className="mb-6 flex items-center gap-3 border-b border-slate-200 pb-3">
+              <h2 id={`group-${section.key}`} className="text-2xl font-bold text-blue-950">
+                {section.label}
+              </h2>
+              <span className="font-bold text-slate-500">{section.members.length}</span>
             </div>
-          </FramerAnimation>
+            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {section.members.map((member) => (
+                <li key={member.name}>
+                  <TechnicalStaffCard staff={member} />
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
       </div>
     </main>
