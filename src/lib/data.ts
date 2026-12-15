@@ -1,16 +1,3 @@
-export const chemistryUnits = [
-  "organic",
-  "inorganic",
-  "physical",
-  "analytical",
-  "industrial",
-  "environmental",
-  "polymer",
-];
-
-
-
-
 interface CourseItem {
   code: string;
   title: string;
