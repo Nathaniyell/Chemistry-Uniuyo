@@ -37,6 +37,7 @@ import {
   isEducation,
   type Lecturer,
 } from "@/lib/lecturers";
+import { getThesesSupervisedBy, type Thesis } from "@/lib/research";
 
 type Props = { params: { slug: string } };
 
@@ -94,6 +95,7 @@ export default function LecturerProfilePage({ params }: Props) {
   const awards = getAwards(lecturer);
   const collaborators = getCollaborators(lecturer);
   const publications = getPublications(lecturer);
+  const theses = getThesesSupervisedBy(lecturer);
   const { previous, next } = getAdjacentLecturers(lecturer);
 
   const links: { href: string; label: string; icon: IconType }[] = [
@@ -112,6 +114,7 @@ export default function LecturerProfilePage({ params }: Props) {
     { id: "awards", label: "Awards", show: awards.length > 0 },
     { id: "collaborators", label: "Collaborators", show: collaborators.length > 0 },
     { id: "publications", label: "Publications", show: publications.length > 0 },
+    { id: "theses", label: "Theses supervised", show: theses.length > 0 },
   ].filter((s) => s.show);
 
   const isSparse = paragraphs.length === 0 && publications.length === 0;
@@ -353,6 +356,12 @@ export default function LecturerProfilePage({ params }: Props) {
             </Section>
           )}
 
+          {theses.length > 0 && (
+            <Section id="theses" title="Theses supervised" count={theses.length}>
+              <ThesisList theses={theses} />
+            </Section>
+          )}
+
           <ProfileNav previous={previous} next={next} />
         </div>
       </div>
@@ -455,6 +464,23 @@ function PublicationList({ publications }: { publications: string[] }) {
         </details>
       )}
     </>
+  );
+}
+
+function ThesisList({ theses }: { theses: Thesis[] }) {
+  return (
+    <ul className="flex flex-col gap-4">
+      {theses.map((t) => (
+        <li key={t.slug}>
+          <Link href={t.href} className="font-medium text-primary hover:underline">
+            {t.title}
+          </Link>
+          <p className="mt-0.5 text-sm text-slate-500">
+            {t.author}, {t.kind}, {t.year}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
