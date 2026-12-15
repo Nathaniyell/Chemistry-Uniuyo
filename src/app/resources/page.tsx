@@ -29,7 +29,8 @@ const HANDBOOK_CONTENTS = [
 const RELATED = [
   { title: "Undergraduate courses", href: "/programmes/undergraduate" },
   { title: "Postgraduate programmes", href: "/programmes/postgraduate" },
-  { title: "Research publications", href: "/research" },
+  { title: "Staff publications", href: "/research" },
+  { title: "Theses and dissertations", href: "/research/theses" },
   { title: "News and notices", href: "/recent-news" },
 ];
 
