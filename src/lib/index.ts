@@ -18,6 +18,3 @@ export {
 } from "./footerData";
 export { programmesArray, staffArray } from "./hoverButtonData";
 
-export { publications } from "./research";
-
-export { animateDiv as d } from "./framerAnimation";
