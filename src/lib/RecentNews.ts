@@ -299,6 +299,8 @@ import impactPrize from "@/public/images/Impact-Prize-Header-Image-scaled.jpg";
 import phdDefense2026a from "@/public/images/2026-phd-defense1.jpg";
 import phdDefense2026b from "@/public/images/2026-phd-defense2.jpg";
 import gccCertificate from "@/public/images/GCC Certificate - University of Uyo_page-0001.jpg";
+import mgbohOralExam1 from "@/public/images/mgboh-oral-exam1.jpg";
+import mgbohOralExam2 from "@/public/images/mgboh-oral-exam2.jpg";
 
 
 export interface NewsAttachment {
@@ -320,6 +322,20 @@ export interface recentNewsTypes {
 }
 
 export const recentNews: recentNewsTypes[] = [
+  {
+    date: "November 17, 2026",
+    title: "Paul Chibuike Mgboh's Oral Examination Held at the Department of Chemistry",
+    description: [
+      "The safety of the water that communities drink, and how it changes with the seasons, was the focus of an MSc oral examination at the Department of Chemistry, University of Uyo, on Tuesday, November 17, 2026, when Paul Chibuike Mgboh appeared before the Department as a Master of Science candidate.",
+      "The research is titled 'Seasonal Changes in the Physicochemical Characteristics, Trace Metals and Human Risk of Drinking Water Sources in Aninri LGA, Enugu State, Nigeria.'",
+      "The study brings together three questions about drinking water sources in Aninri Local Government Area: what their physicochemical characteristics are, which trace metals they contain, and what risk they may pose to the people who depend on them. Looking at these questions across seasons matters because rainfall, runoff and changing water levels can alter the quality of a source over the course of a year, so a single round of testing may not tell the full story.",
+      "Trace metals are a particular concern in drinking water because some can be harmful even at low concentrations, and they usually cannot be detected by sight, taste or smell. Research of this kind can help communities and public authorities decide which sources to monitor, and when.",
+      "The work was supervised by Prof. Edu Inam, a Professor of Analytical and Environmental Chemistry and Director of the International Centre for Energy and Environmental Sustainability Research, and Dr. Solomon Shaibu, a Senior Lecturer in the Department whose work covers environmental chemistry and nanochemistry.",
+      "The Department of Chemistry appreciates the supervisors for their guidance and wishes Paul Chibuike Mgboh continued success."
+    ],
+    pictures: [mgbohOralExam1, mgbohOralExam2],
+    tag: "student",
+  },
   {
     date: "October 15, 2026",
     title:
