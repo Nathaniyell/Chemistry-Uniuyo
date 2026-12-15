@@ -1,92 +1,163 @@
-import ResourceImage from "@/components/resources/ResourceImage";
-import { allResources } from "@/lib";
-import { Metadata } from "next";
-import FramerAnimation from "@/utils/framer-animation";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { HiArrowRight, HiBookOpen, HiCheck, HiComputerDesktop } from "react-icons/hi2";
+import { Breadcrumbs } from "@/components";
+import FacilityGallery from "@/components/resources/FacilityGallery";
+import { facilities } from "@/lib/resources";
+import { getNewsHref } from "@/lib/newsPaths";
 
 export const metadata: Metadata = {
-  title: "Departmental Resources",
-  description: `The Department of Chemistry is committed to providing a wealth of resources to support the academic and professional growth of our students, staff, and the wider research community. From state-of-the-art laboratory facilities and specialized equipment to comprehensive online databases and cutting-edge computational tools, our department offers a robust infrastructure to facilitate cutting-edge research, innovative teaching, and collaborative projects.`,
+  title: "Resources and Facilities",
+  description:
+    "See the laboratories, GC-MS and equipment rooms of the Department of Chemistry, University of Uyo, and find out how to get the student handbook.",
+  alternates: { canonical: "/resources" },
 };
 
-export default function ResourcePage() {
+const COMMISSIONING_STORY = getNewsHref({
+  title: "University of Uyo Commissions Landmark Chemistry Research Laboratory",
+});
+
+const HANDBOOK_CONTENTS = [
+  "Department policies and procedures",
+  "Academic programmes and course descriptions",
+  "Admission requirements",
+  "Faculty and staff information",
+  "The department's grading system",
+  "Guidelines and rules for students",
+];
+
+const RELATED = [
+  { title: "Undergraduate courses", href: "/programmes/undergraduate" },
+  { title: "Postgraduate programmes", href: "/programmes/postgraduate" },
+  { title: "Research publications", href: "/research" },
+  { title: "News and notices", href: "/recent-news" },
+];
+
+export default function ResourcesPage() {
+  const [lead, ...others] = facilities;
+
   return (
-    <main className="min-h-screen bg-slate-50">
-      {/* Header Section */}
-      <section className="bg-gradient-to-b from-blue-50 to-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="py-12 md:py-16 px-4 text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-blue-950 mb-8">
-              Departmental Resources
-            </h1>
-            <p className="max-w-3xl mx-auto text-gray-600 text-lg">
-              Explore our state-of-the-art facilities, equipment, and academic resources that support excellence in chemistry education and research at the University of Uyo.
-            </p>
+    <main className="min-h-screen pb-20">
+      <section className="bg-blue-900 text-white">
+        <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pb-16">
+          <div className="[&_a]:!text-blue-100 [&_nav]:!mt-0 [&_ol]:!px-0 [&_svg]:!text-blue-300">
+            <Breadcrumbs array={[{ title: "Resources", href: "/resources" }]} />
           </div>
+          <h1 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Resources and Facilities</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-blue-100">
+            The laboratories and instruments our students and researchers work with, and the guides that support
+            their studies.
+          </p>
         </div>
       </section>
 
-      {/* Resources Grid Section */}
-      <section className="max-w-6xl mx-auto px-4 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {allResources.map(({ heading, description, images }, index) => (
-            <div key={index} className="bg-white rounded-lg shadow overflow-hidden hover:shadow-md transition-all duration-300 transform hover:-translate-y-1">
-              <ResourceImage
-                heading={heading}
-                description={description}
-                images={images}
-              />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section id="facilities" aria-labelledby="facilities-heading" className="scroll-mt-28 pt-12">
+          <h2 id="facilities-heading" className="border-b border-slate-200 pb-3 text-2xl font-bold text-blue-950">
+            Laboratories and equipment
+          </h2>
+
+          <article id={lead.id} className="mt-8 grid scroll-mt-28 gap-6 lg:grid-cols-5 lg:items-center lg:gap-12">
+            <div className="min-w-0 lg:col-span-3">
+              <FacilityGallery photos={lead.images} name={lead.name} priority />
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Student Handbook Section */}
-      <section className="bg-gradient-to-b from-white to-blue-50/30 mt-12">
-        <div className="max-w-4xl mx-auto px-4 py-12 md:py-16">
-          <FramerAnimation className="space-y-8">
-            <div className="text-center space-y-4">
-              <h2 className="text-3xl font-bold text-primary">
-                Other Resources
-              </h2>
-              <div className="w-20 h-1 bg-primary/20 mx-auto"></div>
+            <div className="lg:col-span-2">
+              <h3 className="text-2xl font-bold leading-tight text-blue-950 lg:text-3xl">{lead.name}</h3>
+              <p className="mt-4 leading-relaxed text-slate-600">{lead.description}</p>
+              <Link
+                href={COMMISSIONING_STORY}
+                className="mt-5 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+              >
+                Read about the commissioning <HiArrowRight aria-hidden />
+              </Link>
             </div>
+          </article>
 
-            <div className="bg-white rounded-xl shadow p-6 md:p-8 space-y-6">
-              <h3 className="text-2xl font-semibold text-blue-950">
-                Student Handbook
-              </h3>
+          <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
+            {others.map((facility, i) => (
+              <article
+                key={facility.id}
+                id={facility.id}
+                className={
+                  // An odd card out would leave a hole in the two-column grid, so the last one spans it.
+                  others.length % 2 === 1 && i === others.length - 1
+                    ? "min-w-0 scroll-mt-28 md:col-span-2 md:grid md:grid-cols-2 md:items-center md:gap-8"
+                    : "min-w-0 scroll-mt-28"
+                }
+              >
+                <div className="min-w-0">
+                  <FacilityGallery photos={facility.images} name={facility.name} />
+                </div>
+                <div className="mt-3 md:mt-4">
+                  <h3 className="text-xl font-bold text-blue-950">{facility.name}</h3>
+                  <p className="mt-2 leading-relaxed text-slate-600">{facility.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-              <p className="text-gray-700 leading-relaxed">
-                To help you navigate your journey in the department of chemistry, we
-                have created a comprehensive Student Departmental Handbook. This
-                essential resource contains all the information you need about:
+        <section aria-labelledby="study-heading" className="pt-16">
+          <h2 id="study-heading" className="border-b border-slate-200 pb-3 text-2xl font-bold text-blue-950">
+            Study resources
+          </h2>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            <article
+              id="handbook"
+              className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8 lg:col-span-2"
+            >
+              <HiBookOpen className="size-8 text-secondary" aria-hidden />
+              <h3 className="mt-4 text-xl font-bold text-blue-950">Student handbook</h3>
+              <p className="mt-2 leading-relaxed text-slate-600">
+                The departmental handbook is the main reference for your time in the department. It covers:
               </p>
-
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
-                {[
-                  "Department policies and procedures",
-                  "Academic programs and course descriptions",
-                  "Admission Requirements",
-                  "Faculty and staff information",
-                  "Grading system by the department",
-                  "Guidelines and Rules for students"
-                ].map((item, index) => (
-                  <li key={index} className="flex items-start space-x-3 p-3 rounded-lg bg-blue-50/50 hover:bg-blue-50 transition-colors duration-200">
-                    <span className="w-2 h-2 bg-primary rounded-full mt-2 shrink-0"></span>
-                    <span>{item}</span>
+              <ul className="mt-5 grid gap-3 text-slate-700 sm:grid-cols-2">
+                {HANDBOOK_CONTENTS.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <HiCheck className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+                    {item}
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 rounded-lg bg-blue-50 p-4 font-medium text-blue-950">
+                To get a copy, visit the departmental office.
+              </p>
+            </article>
 
-              <div className="bg-red-50 border border-red-100 rounded-lg p-4 mt-8">
-                <p className="text-red-600 text-sm md:text-base font-medium text-center">
-                  Please visit the departmental office to get a copy of the student handbook
+            <div className="flex flex-col gap-6">
+              <article
+                id="e-resources"
+                className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              >
+                <HiComputerDesktop className="size-8 text-secondary" aria-hidden />
+                <h3 className="mt-4 text-xl font-bold text-blue-950">E-resources</h3>
+                <p className="mt-2 leading-relaxed text-slate-600">
+                  Current e-resources for study and research are available through the university library.
                 </p>
-              </div>
+              </article>
+
+              <nav aria-labelledby="related-heading" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 id="related-heading" className="text-xl font-bold text-blue-950">
+                  Elsewhere on this site
+                </h3>
+                <ul className="mt-3 divide-y divide-slate-100">
+                  {RELATED.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="flex items-center justify-between gap-3 py-2.5 font-medium text-primary hover:underline"
+                      >
+                        {link.title} <HiArrowRight className="shrink-0" aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
-          </FramerAnimation>
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

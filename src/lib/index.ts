@@ -1,4 +1,4 @@
-export { allResources } from "./resources";
+export { facilities } from "./resources";
 export { recentNews } from "./RecentNews";
 export {
   level100courses,

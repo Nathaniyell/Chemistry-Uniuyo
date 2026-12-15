@@ -1,7 +1,8 @@
 
 export const resourceQuickLinks = [
-  { href: "resources#handbook", title: "handbook" },
-  { href: "resources#constitution", title: "constitution" },
+  { href: "/resources#facilities", title: "facilities" },
+  { href: "/resources#handbook", title: "handbook" },
+  { href: "/resources#e-resources", title: "e-resources" },
   // { href: "resources#magazines", title: "magazines" },
   // { href: "resources#faqs", title: "faqs" },
 ];
@@ -16,6 +17,6 @@ export const researchQuickLinks = [
 
 export const deptQuickLinks = [
   { href: "/resources", title: "laboratories" },
-  { href: "staff/teaching-staff", title: "staff" },
+  { href: "/staff/teaching-staff", title: "staff" },
   { href: "/students", title: "students" },
 ];

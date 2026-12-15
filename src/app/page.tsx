@@ -54,7 +54,7 @@ const REASONS: { title: string; content: string; icon: IconType; href?: string }
     title: "Modern e-resources",
     content: "Access to current e-resources through the university library to support study and research.",
     icon: HiComputerDesktop,
-    href: "/resources",
+    href: "/resources#e-resources",
   },
   {
     title: "International collaborations",
