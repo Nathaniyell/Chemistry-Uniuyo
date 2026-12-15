@@ -23,8 +23,11 @@ export default function NavLink({
   const { setIsMenuClicked } = useGlobalContext();
   const pathname = usePathname();
 
+  // Also highlight the section a page belongs to, e.g. "Research" while reading a thesis.
+  const isActive = pathname === href || pathname.startsWith(`${href}/`);
+
   const activeClass =
-    pathname === href ? "font-semibold " + activeClassName : "";
+    isActive ? "font-semibold " + activeClassName : "";
 
   return (
     <div
@@ -45,8 +48,8 @@ export default function NavLink({
         className={clsx(
           "group-hover/navLink:w-2/5 absolute bottom-0.5 md:bottom-0 left-1/2 -translate-x-1/2 group-hover/navLink:h-0.5 bg-primary transition-all duration-500 rounded-full",
           {
-            "w-2/5 h-0.5": pathname === href,
-            "w-0": pathname !== href,
+            "w-2/5 h-0.5": isActive,
+            "w-0": !isActive,
           }
         )}
       />
