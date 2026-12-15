@@ -301,6 +301,8 @@ import phdDefense2026b from "@/public/images/2026-phd-defense2.jpg";
 import gccCertificate from "@/public/images/GCC Certificate - University of Uyo_page-0001.jpg";
 import mgbohOralExam1 from "@/public/images/mgboh-oral-exam1.jpg";
 import mgbohOralExam2 from "@/public/images/mgboh-oral-exam2.jpg";
+import groundwaterDefense1 from "@/public/images/groundwater-defense1.jpg";
+import groundwaterDefense2 from "@/public/images/groundwater-defense2.jpg";
 
 
 export interface NewsAttachment {
@@ -322,6 +324,34 @@ export interface recentNewsTypes {
 }
 
 export const recentNews: recentNewsTypes[] = [
+  {
+    date: "December 14, 2026",
+    title: "PhD Candidate Patience Okon Asuquo Successfully Defends Thesis on Machine Learning and Groundwater Quality in Uyo",
+    description: [
+      "Patience Okon Asuquo (21/PG/FS/CH/PhD/001), a PhD candidate in the Department of Chemistry, University of Uyo, successfully defended a doctoral thesis on the use of machine learning to predict groundwater quality on Monday, December 14, 2026.",
+      "The thesis is titled 'Machine Learning-Based Modelling and Prediction of Groundwater Quality Index in Uyo, Akwa Ibom State, Nigeria.'",
+      "A groundwater quality index combines several water quality measurements into a single score, making it easier to judge and compare the condition of different sources. Machine learning models can learn the patterns in such measurements and use them to estimate the index, an approach that could support groundwater monitoring and management.",
+      "The External Examiner, Prof. Nsikak Benson, was impressed by the candidate's in-depth knowledge of the research area and clear understanding of the principles behind the selected machine learning algorithms. Prof. Patience Usip served as the Internal Examiner.",
+      "The defence was one of two held that day on groundwater quality in Uyo. Anietimfon Ime Udoh also successfully defended an MSc dissertation on the application of two machine learning models to the same challenge.",
+      "The Department warmly congratulates Patience Okon Asuquo on this significant academic milestone. Special congratulations also go to the supervisors, Prof. Edu J. Inam and Prof. Helen Etuk, to the Internal Examiner, and to everyone who contributed to the successful completion of the research."
+    ],
+    pictures: [groundwaterDefense1, groundwaterDefense2],
+    tag: "student",
+  },
+  {
+    date: "December 14, 2026",
+    title: "MSc Candidate Anietimfon Ime Udoh Successfully Defends Dissertation on Predicting Groundwater Quality in Uyo",
+    description: [
+      "Anietimfon Ime Udoh (22/PG/FS/CH/006), an MSc candidate in the Department of Chemistry, University of Uyo, successfully defended a dissertation on predicting groundwater quality with machine learning models on Monday, December 14, 2026.",
+      "The dissertation is titled 'Application and Validation of Adaptive Boosting and Bayesian Ridge Models in Prediction of Groundwater Quality Index in Uyo, Akwa Ibom State, Nigeria.'",
+      "The research applies two different machine learning methods. Adaptive Boosting combines many simple models, with each new one concentrating on the errors of those before it. Bayesian Ridge is a form of linear regression that also accounts for uncertainty in its estimates. Validation, the other part of the work, is the step that tests how far a model's predictions can be relied upon.",
+      "The External Examiner, Prof. Nsikak Benson, was impressed by the candidate's in-depth knowledge of the research area and clear understanding of the principles behind the selected algorithms. Prof. Patience Usip served as the Internal Examiner.",
+      "On the same day, Patience Okon Asuquo successfully defended a PhD thesis on machine learning-based modelling and prediction of the groundwater quality index in Uyo.",
+      "The Department warmly congratulates Anietimfon Ime Udoh on this significant academic milestone. Special congratulations also go to the supervisors, Prof. Edu J. Inam and Prof. Helen Etuk, to the Internal Examiner, and to everyone who contributed to the successful completion of the research."
+    ],
+    pictures: [groundwaterDefense1, groundwaterDefense2],
+    tag: "student",
+  },
   {
     date: "November 17, 2026",
     title: "Paul Chibuike Mgboh's Oral Examination Held at the Department of Chemistry",
