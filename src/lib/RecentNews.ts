@@ -333,7 +333,6 @@ export const recentNews: recentNewsTypes[] = [
       "The thesis is titled 'Machine Learning-Based Modelling and Prediction of Groundwater Quality Index in Uyo, Akwa Ibom State, Nigeria.'",
       "A groundwater quality index combines several water quality measurements into a single score, making it easier to judge and compare the condition of different sources. Machine learning models can learn the patterns in such measurements and use them to estimate the index, an approach that could support groundwater monitoring and management.",
       "The External Examiner, Prof. Nsikak Benson, was impressed by the candidate's in-depth knowledge of the research area and clear understanding of the principles behind the selected machine learning algorithms. Prof. Patience Usip served as the Internal Examiner.",
-      "The defence was one of two held that day on groundwater quality in Uyo. Anietimfon Ime Udoh also successfully defended an MSc dissertation on the application of two machine learning models to the same challenge.",
       "The Department warmly congratulates Patience Okon Asuquo on this significant academic milestone. Special congratulations also go to the supervisors, Prof. Edu J. Inam and Prof. Helen Etuk, to the Internal Examiner, and to everyone who contributed to the successful completion of the research."
     ],
     pictures: [groundwaterDefense1, groundwaterDefense2],
@@ -347,7 +346,6 @@ export const recentNews: recentNewsTypes[] = [
       "The dissertation is titled 'Application and Validation of Adaptive Boosting and Bayesian Ridge Models in Prediction of Groundwater Quality Index in Uyo, Akwa Ibom State, Nigeria.'",
       "The research applies two different machine learning methods. Adaptive Boosting combines many simple models, with each new one concentrating on the errors of those before it. Bayesian Ridge is a form of linear regression that also accounts for uncertainty in its estimates. Validation, the other part of the work, is the step that tests how far a model's predictions can be relied upon.",
       "The External Examiner, Prof. Nsikak Benson, was impressed by the candidate's in-depth knowledge of the research area and clear understanding of the principles behind the selected algorithms. Prof. Patience Usip served as the Internal Examiner.",
-      "On the same day, Patience Okon Asuquo successfully defended a PhD thesis on machine learning-based modelling and prediction of the groundwater quality index in Uyo.",
       "The Department warmly congratulates Anietimfon Ime Udoh on this significant academic milestone. Special congratulations also go to the supervisors, Prof. Edu J. Inam and Prof. Helen Etuk, to the Internal Examiner, and to everyone who contributed to the successful completion of the research."
     ],
     pictures: [groundwaterDefense1, groundwaterDefense2],
