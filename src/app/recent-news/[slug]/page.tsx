@@ -102,8 +102,7 @@ export default function NewsArticlePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* ---------------- Header ---------------- */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-secondary/20 blur-3xl" aria-hidden />
+      <header className="bg-blue-900 text-white">
         <div className={`relative mx-auto max-w-4xl px-4 pt-6 sm:px-6 ${photos.length ? "pb-40 md:pb-56" : "pb-14"}`}>
           <div className="[&_a]:!text-blue-100 [&_nav]:!mt-0 [&_ol]:!px-0 [&_svg]:!text-blue-300">
             <Breadcrumbs array={[{ title: "News", href: NEWS_PATH }]} />
