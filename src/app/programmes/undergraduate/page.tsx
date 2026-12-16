@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi2";
 import { Breadcrumbs } from "@/components";
+import Accordion from "@/components/Accordion";
 import CourseTable from "@/components/Programmes/CourseTable";
-import LevelAccordion from "@/components/Programmes/LevelAccordion";
 import { undergraduateLevels } from "@/lib/undergraduateCourses";
 import graduatesPhoto from "@/public/images/convocation/undergraduate-convo8.jpg";
 
@@ -127,18 +127,20 @@ export default function UndergraduatePage() {
 
           <div className="mt-6 space-y-4">
             {undergraduateLevels.map(({ level, firstSemester, secondSemester }, i) => (
-              <LevelAccordion
+              <Accordion
                 key={level}
                 id={`level-${level}`}
                 title={`${level} level`}
                 summary={`${firstSemester.length + secondSemester.length} courses`}
+                headingLevel="h3"
+                contentClassName="p-3 sm:p-6"
                 defaultOpen={i === 0}
               >
                 <div className="grid items-start gap-6 lg:grid-cols-2">
                   <CourseTable title="First semester" courses={firstSemester} />
                   <CourseTable title="Second semester" courses={secondSemester} />
                 </div>
-              </LevelAccordion>
+              </Accordion>
             ))}
           </div>
         </section>
