@@ -146,7 +146,7 @@ export default function LecturerProfilePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* ---------------- Hero ---------------- */}
-      <header className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white">
+      <header className="bg-blue-900 text-white">
         <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
           <div className="[&_a]:!text-blue-100 [&_nav]:!mt-0 [&_ol]:!px-0 [&_ol]:flex-wrap [&_svg]:!text-blue-300">
             <Breadcrumbs
