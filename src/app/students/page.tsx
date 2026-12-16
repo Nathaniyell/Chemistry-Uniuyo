@@ -1,337 +1,312 @@
-"use client";
-import { RouteLinkBtn } from "@/components";
-import { Autoplay } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { useMediaQuery } from "react-responsive";
-import "swiper/css";
-import "swiper/css/pagination";
-import { recentNews } from "@/lib";
-import { getNewsHref } from "@/lib/newsPaths";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Accordion from "@/components/students/Accordion";
-import StudentsTable from "@/components/students/StudentsTable";
-import { eighteenSeries, seventeenSeries, sixteenSeries } from "@/lib/undergraduateProject";
-import { useRef } from "react";
-import { truncateWords } from "@/utils/truncateWords";
-const Page = () => {
-    const swiperRef = useRef<any>(null);
-    const isLaptop = useMediaQuery({
-        query: "(min-width: 1024px)",
-    });
-    const studentNews = recentNews.filter((news) => news.tag === "student");
+import type { IconType } from "react-icons";
+import {
+  HiAcademicCap,
+  HiArrowRight,
+  HiBookOpen,
+  HiBuildingLibrary,
+  HiCheck,
+  HiComputerDesktop,
+  HiMapPin,
+  HiUserGroup,
+} from "react-icons/hi2";
+import { Breadcrumbs } from "@/components";
+import NewsCard from "@/components/News/NewsCard";
+import ResourcesCta from "@/components/ResourcesCta";
+import { NEWS_PATH, getNewsBySlug, getNewsCards, toNewsCard } from "@/lib/news";
+import { THESES_PATH } from "@/lib/researchPaths";
+import { TEACHING_STAFF_PATH } from "@/lib/staffPaths";
+import { PROJECTS_PATH, STUDENTS_PATH, getStudentProjects } from "@/lib/studentProjects";
+import acsLogo from "@/public/images/acs-logo.png";
+import orientationPhoto from "@/public/images/orientation/orientation3.jpg";
 
-    const scrollToActivities = () => {
-        const activitiesSection = document.getElementById('recent-activities');
-        if (activitiesSection) {
-            activitiesSection.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
-
-    return (
-        <main className="bg-gradient-to-b from-[#eff5f5] to-white overflow-x-hidden">
-            {/* Hero Section */}
-            <section className="relative h-[60vh] min-h-[500px] bg-gradient-to-r from-blue-900 to-blue-700 overflow-hidden">
-                <div className="absolute inset-0 bg-[url('/images/orientation/orientation2.jpg')] bg-cover bg-center mix-blend-overlay opacity-20"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/30"></div>
-                <div className="relative z-10 h-full flex flex-col items-center justify-center text-white px-4">
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-center mb-6 leading-tight">
-                        Student Life at Chemistry Department
-                    </h1>
-                    <p className="text-lg md:text-xl text-center max-w-3xl mx-auto mb-8 text-gray-100">
-                        Join a vibrant community of future chemists, researchers, and innovators. Discover opportunities, connect with peers, and shape your academic journey.
-                    </p>
-                    <div className="flex flex-wrap gap-4 justify-center">
-                        <button
-                            onClick={scrollToActivities}
-                            className="px-8 py-3 bg-transparent border-2 border-white text-white rounded-full font-semibold hover:bg-white/10 transition-colors">
-                            Explore Activities
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            {/* Stats Section */}
-            <section className="py-10 px-4">
-                <div className="max-w-7xl mx-auto">
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
-                        <div className="text-center">
-                            <div className="text-4xl font-bold text-blue-900 mb-2">500+</div>
-                            <div className="text-gray-600">Active Students</div>
-                        </div>
-                        <div className="text-center">
-                            <div className="text-4xl font-bold text-blue-900 mb-2">50+</div>
-                            <div className="text-gray-600">Annual Events</div>
-                        </div>
-                        <div className="text-center">
-                            <div className="text-4xl font-bold text-blue-900 mb-2">2</div>
-                            <div className="text-gray-600">Student Organizations</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Student Organizations */}
-            <section className="py-10 px-4 bg-gray-50">
-                <div className="max-w-7xl mx-auto">
-                    <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold text-blue-900 mb-4">Student Organizations</h2>
-                        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                            Join our prestigious student organizations and become part of a global network of chemistry professionals
-                        </p>
-                    </div>
-
-                    <div className="lg:max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
-                        {/* ACS Card */}
-                        <div className="bg-white rounded-2xl overflow-hidden shadow group hover:shadow-sm transition-all duration-300">
-                            <div className="aspect-video bg-gradient-to-br from-blue-500 to-blue-700 p-8 relative">
-                                <div className="absolute inset-0 bg-black/20"></div>
-                                <div className="relative z-10 ">
-
-                                    <div className="text-white text-3xl font-bold mb-2 flex items-center">
-                                        <div className="bg-white flex items-center justify-center mr-2">
-                                            <Image
-                                                src="/images/acs-logo.png"
-                                                alt="ACS"
-                                                width={100}
-                                                height={100}
-                                                priority
-                                                loading="eager"
-                                                className="object-contain"
-                                            />
-                                        </div>
-                                        <h5>ACS</h5>
-                                    </div>
-                                    <div className="text-blue-100">American Chemical Society</div>
-                                </div>
-                            </div>
-                            <div className="p-8">
-                                <p className="text-gray-600 mb-6">
-                                    Connect with the world&apos;s largest scientific society. Access exclusive resources, networking events, and professional development opportunities.
-                                </p>
-                                <div className="space-y-6">
-                                    <h3 className="font-semibold text-lg text-blue-900">Membership Benefits</h3>
-                                    <ul className="space-y-3">
-                                        <li className="flex items-center text-gray-700">
-                                            <span className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                                                <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            </span>
-                                            Access to ACS Publications
-                                        </li>
-                                        <li className="flex items-center text-gray-700">
-                                            <span className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                                                <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            </span>
-                                            Career Development Resources
-                                        </li>
-                                        <li className="flex items-center text-gray-700">
-                                            <span className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                                                <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            </span>
-                                            Networking Opportunities
-                                        </li>
-                                    </ul>
-                                    <p className="text-slate-500">
-                                        Please contact the Staff Advisor at the Department of Chemistry General office to Register
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* SCSN Card */}
-                        <div className="bg-white rounded-2xl overflow-hidden shadow group hover:shadow-sm transition-all duration-300">
-                            <div className="aspect-video bg-gradient-to-br from-orange-500 to-orange-700 p-8 relative">
-                                <div className="absolute inset-0 bg-black/20"></div>
-                                <div className="relative z-10">
-
-                                    <div className="text-white text-3xl font-bold mb-2 flex items-center">
-                                        <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center mr-2">
-                                            <Image
-                                                src="/images/logo-removebg.png"
-                                                alt="SCSN"
-                                                width={100}
-                                                height={100}
-                                                priority
-                                                loading="eager"
-                                                className="object-contain"
-                                            />
-                                        </div>
-                                        <h5>SCSN</h5>
-                                    </div>
-                                    <div className="text-green-100">Students Chemical Society of Nigeria</div>
-                                </div>
-                            </div>
-                            <div className="p-8">
-                                <p className="text-gray-600 mb-6">
-                                    Be part of Nigeria&apos;s premier chemical society. Engage in local research, industry connections, and professional development.
-                                </p>
-                                <div className="space-y-6">
-                                    <h3 className="font-semibold text-lg text-orange-900">Membership Benefits</h3>
-                                    <ul className="space-y-3">
-                                        <li className="flex items-center text-gray-700">
-                                            <span className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center mr-3">
-                                                <svg className="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            </span>
-                                            Local Industry Connections
-                                        </li>
-                                        <li className="flex items-center text-gray-700">
-                                            <span className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center mr-3">
-                                                <svg className="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            </span>
-                                            Research Opportunities
-                                        </li>
-                                        <li className="flex items-center text-gray-700">
-                                            <span className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center mr-3">
-                                                <svg className="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            </span>
-                                            Professional Workshops
-                                        </li>
-                                    </ul>
-                                    <p className="text-slate-500">
-                                        Please contact the Staff Advisor at the Department of Chemistry General office to Register
-                                    </p>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Recent Activities */}
-            <section id="recent-activities" className="py-10 px-4">
-                <div className="max-w-6xl mx-auto">
-                    <div className="text-center mb-2">
-                        <h2 className="text-4xl font-bold text-blue-900 mb-4">Recent Activities</h2>
-                        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                            Stay updated with the latest events, research projects, and achievements from our student organizations
-                        </p>
-                    </div>
-
-                    <div className="relative">
-                        <Swiper
-                            modules={[Autoplay]}
-                            spaceBetween={30}
-                            slidesPerView={isLaptop ? 3 : 1}
-                            loop={true}
-                            autoplay={{
-                                delay: 3000,
-                                pauseOnMouseEnter: true,
-                            }}
-                            onSwiper={(swiper) => {
-                                swiperRef.current = swiper;
-                            }}
-                            className="!py-8"
-                        >
-                            {studentNews.map((item, index) => (
-                                <SwiperSlide key={index}>
-                                    <div className="bg-white rounded-xl overflow-hidden shadow hover:shadow-md transition-all duration-300">
-                                        <div className="aspect-video relative overflow-hidden">
-                                            {item.pictures[0] && <Image
-                                                src={item.pictures[0]}
-                                                alt={item.title}
-                                                fill
-                                                loading="eager"
-                                                className="object-cover transform hover:scale-110 transition-transform duration-300"
-                                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                            />}
-                                        </div>
-                                        <div className="p-6">
-                                            <div className="text-sm text-gray-500 mb-2">{item.date}</div>
-                                            <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                                                {truncateWords(item.title, 10)}
-                                            </h3>
-                                            <Link
-                                                href={getNewsHref(item)}
-                                                className="text-blue-600 hover:text-blue-700 font-medium inline-flex items-center"
-                                            >
-                                                Read More
-                                                <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                                                </svg>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </SwiperSlide>
-                            ))}
-                        </Swiper>
-                        <div className="flex gap-4 justify-center mt-8">
-                            <button
-                                onClick={() => swiperRef.current?.slidePrev()}
-                                className="p-3 rounded-full bg-blue-100 text-blue-600 hover:bg-blue-200 transition-colors"
-                            >
-                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path>
-                                </svg>
-                            </button>
-                            <button
-                                onClick={() => swiperRef.current?.slideNext()}
-                                className="p-3 rounded-full bg-blue-100 text-blue-600 hover:bg-blue-200 transition-colors"
-                            >
-                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Research Projects Section */}
-            <section className="py-10 px-4 bg-gray-50">
-                <div className="max-w-5xl mx-auto">
-                    <div className="text-center mb-4">
-                        <h2 className="text-4xl font-bold text-blue-900 mb-4">Undergraduate Research</h2>
-                        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                            Explore our students&apos; innovative research projects and contributions to chemical sciences
-                        </p>
-                    </div>
-
-                    <div className="space-y-6">
-                        <Accordion
-                            title="2021/2022 Research Projects"
-                            content={<StudentsTable tableData={eighteenSeries} />}
-                        />
-                        <Accordion
-                            title="2020/2021 Research Projects"
-                            content={<StudentsTable tableData={seventeenSeries} />}
-                        />
-                        <Accordion
-                            title="2019/2020 Research Projects"
-                            content={<StudentsTable tableData={sixteenSeries} />}
-                        />
-                    </div>
-                </div>
-                <div className="bg-orange-100 !mt-10 p-8 md:p-14 flex flex-col gap-10 md:flex-row justify-between items-center">
-          <h1 className="font-black text-amber-800 w-full md:w-1/2 lg:w-2/5 mx-auto md:mx-0 text-2xl">
-            Explore the Impressive Resources and Facilities of the Department of
-            Chemistry, University of Uyo
-          </h1>
-
-          <RouteLinkBtn
-            href="/resources"
-            variant="transparent"
-            className="text-white !bg-amber-900 shadow-md border-none !text-2xl !text-center"
-            arrow
-          >
-            Take tour
-          </RouteLinkBtn>
-        </div>
-            </section>
-        </main>
-    );
+export const metadata: Metadata = {
+  title: "Students",
+  description:
+    "For chemistry students at the University of Uyo: courses, handbook, e-resources, student associations, news and undergraduate projects.",
+  alternates: { canonical: STUDENTS_PATH },
 };
 
-export default Page;
+const QUICK_LINKS: { title: string; text: string; href: string; icon: IconType }[] = [
+  {
+    title: "Undergraduate courses",
+    text: "What you take in each year of the B.Sc.",
+    href: "/programmes/undergraduate",
+    icon: HiAcademicCap,
+  },
+  {
+    title: "Postgraduate programmes",
+    text: "M.Sc. and Ph.D. study.",
+    href: "/programmes/postgraduate",
+    icon: HiBuildingLibrary,
+  },
+  {
+    title: "Student handbook",
+    text: "Rules, grading and course information.",
+    href: "/resources#handbook",
+    icon: HiBookOpen,
+  },
+  {
+    title: "E-resources",
+    text: "Available through the university library.",
+    href: "/resources#e-resources",
+    icon: HiComputerDesktop,
+  },
+  {
+    title: "Find a lecturer",
+    text: "Research areas and contact details.",
+    href: TEACHING_STAFF_PATH,
+    icon: HiUserGroup,
+  },
+];
+
+type Association = { short: string; name?: string; members?: string; text: string; benefits: string[]; storySlug?: string };
+
+const ASSOCIATIONS: Association[] = [
+  {
+    short: "SCSN",
+    name: "Students' Chemical Society of Nigeria",
+    members: "undergraduates",
+    text: "Take part in local research, meet people in industry and develop professionally.",
+    benefits: ["Local industry connections", "Research opportunities", "Professional workshops"],
+    storySlug:
+      "students-chemical-society-of-nigeria-organizes-tradefair-to-encourage-budding-talents-and-entrepreneurs-within-the-department",
+  },
+  {
+    short: "ACS",
+    name: "American Chemical Society International Student Chapter",
+    text: "Connect with one of the world's largest scientific societies through its student chapter here in Uyo.",
+    benefits: ["Access to ACS publications", "Career development resources", "Networking opportunities"],
+    storySlug: "miss-blessing-umoh-wins-acs-nigeria-volunteer-of-the-year-award",
+  },
+  {
+    short: "GRASA",
+    members: "postgraduates",
+    text: "The association for graduate students in the department. Ask at the General Office for details.",
+    benefits: [],
+  },
+];
+
+// Events worth keeping in view after newer stories push them down the news page.
+const STUDENT_LIFE = [
+  "university-of-uyo-chemistry-students-participate-in-akwa-ibom-tech-week-2025",
+  "department-of-chemistry-holds-welcome-orientation-for-freshmen-and-women",
+  "university-of-uyo-confers-bachelor-of-science-degrees-to-class-of-2023-chemistry-graduates-at-convocation",
+];
+
+function getStory(slug: string) {
+  const story = getNewsBySlug(slug);
+  // Stops the build, so a renamed story can't leave a broken link here.
+  if (!story) throw new Error(`students page: no news story "${slug}"`);
+  return toNewsCard(story);
+}
+
+const HEADING = "text-2xl font-bold text-blue-950";
+
+export default function StudentsPage() {
+  const latestNews = getNewsCards()
+    .filter((news) => news.category === "Students")
+    .slice(0, 3);
+  const projects = getStudentProjects();
+  const sessions = Array.from(new Set(projects.map((p) => p.session)));
+
+  return (
+    <main className="min-h-screen">
+      <section className="bg-blue-900 text-white">
+        <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pb-16">
+          <div className="[&_a]:!text-blue-100 [&_nav]:!mt-0 [&_ol]:!px-0 [&_svg]:!text-blue-300">
+            <Breadcrumbs array={[{ title: "Students", href: STUDENTS_PATH }]} />
+          </div>
+          <div className="mt-4 grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+            <div>
+              <h1 className="text-4xl font-bold leading-tight md:text-5xl">Students</h1>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-blue-100">
+                Courses, study materials, associations and news for chemistry students, and the projects past students
+                have worked on.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href={PROJECTS_PATH}
+                  className="rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-700"
+                >
+                  Browse student projects
+                </Link>
+                <a
+                  href="#associations"
+                  className="rounded-full border border-blue-300 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+                >
+                  Join an association
+                </a>
+              </div>
+            </div>
+            <Image
+              src={orientationPhoto}
+              alt="New chemistry students standing together at the 2025 welcome orientation"
+              priority
+              placeholder="blur"
+              sizes="(max-width: 1024px) 100vw, 600px"
+              className="aspect-[3/2] w-full rounded-2xl object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section aria-labelledby="links-heading" className="pt-12">
+          <h2 id="links-heading" className={`${HEADING} border-b border-slate-200 pb-3`}>
+            Study and support
+          </h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {QUICK_LINKS.map(({ title, text, href, icon: Icon }) => (
+              <li key={title}>
+                <Link
+                  href={href}
+                  className="group flex h-full gap-4 rounded-2xl border border-slate-200 bg-white p-5 leading-normal shadow-sm transition hover:border-primary/40 hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 lg:flex-col"
+                >
+                  <Icon className="size-7 shrink-0 text-secondary" aria-hidden />
+                  <span>
+                    <span className="block font-bold text-blue-950 group-hover:text-primary">{title}</span>
+                    <span className="mt-1 block text-sm text-slate-600">{text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="associations" aria-labelledby="associations-heading" className="scroll-mt-28 pt-16">
+          <h2 id="associations-heading" className={`${HEADING} border-b border-slate-200 pb-3`}>
+            Student associations
+          </h2>
+          <ul className="mt-6 grid gap-6 lg:grid-cols-3">
+            {ASSOCIATIONS.map((association) => {
+              const story = association.storySlug ? getStory(association.storySlug) : undefined;
+              return (
+                <li
+                  key={association.short}
+                  className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 leading-normal shadow-sm"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-2xl font-bold text-blue-950">{association.short}</h3>
+                      {association.members && (
+                        <p className="mt-1 text-sm font-semibold text-orange-700">For {association.members}</p>
+                      )}
+                    </div>
+                    {association.short === "ACS" && <Image src={acsLogo} alt="" sizes="56px" className="size-14" />}
+                  </div>
+                  {association.name && <p className="mt-1 font-semibold text-slate-700">{association.name}</p>}
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{association.text}</p>
+                  {association.benefits.length > 0 && (
+                    <ul className="mt-4 space-y-2 text-sm text-slate-700">
+                      {association.benefits.map((benefit) => (
+                        <li key={benefit} className="flex items-center gap-2">
+                          <HiCheck className="size-4 shrink-0 text-secondary" aria-hidden />
+                          {benefit}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {story && (
+                    <Link
+                      href={story.href}
+                      className="group mt-auto block pt-6 text-sm text-slate-600 hover:text-primary"
+                    >
+                      <span className="block border-t border-slate-200 pt-4">
+                        <span className="block text-xs text-slate-500">In the news, {story.date.label}</span>
+                        <span className="mt-1 block font-semibold text-primary group-hover:underline">{story.title}</span>
+                      </span>
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-6 flex items-start gap-3 rounded-2xl bg-orange-50 p-5 text-sm leading-relaxed text-slate-700">
+            <HiMapPin className="mt-0.5 size-5 shrink-0 text-secondary" aria-hidden />
+            <span>
+              <strong className="text-blue-950">To join SCSN or the ACS chapter,</strong> see the Staff Advisor at the
+              Department of Chemistry General Office.
+            </span>
+          </p>
+        </section>
+
+        <section aria-labelledby="projects-heading" className="pt-16">
+          <h2 id="projects-heading" className={`${HEADING} border-b border-slate-200 pb-3`}>
+            Student research
+          </h2>
+          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 leading-normal shadow-sm lg:col-span-2">
+              <h3 className="text-xl font-bold text-blue-950">Undergraduate projects</h3>
+              <p className="mt-2 text-slate-600">
+                {projects.length} final-year projects. Search them by topic or supervisor when choosing your own.
+              </p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+                {sessions.map((session) => (
+                  <li key={session}>
+                    <Link
+                      href={`${PROJECTS_PATH}?session=${encodeURIComponent(session)}`}
+                      className="block rounded-xl border border-slate-200 px-4 py-3 transition hover:border-primary hover:bg-blue-50"
+                    >
+                      <span className="block font-bold text-blue-950">{session}</span>
+                      <span className="text-sm text-slate-600">
+                        {projects.filter((p) => p.session === session).length} projects
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={PROJECTS_PATH}
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              >
+                Search all projects <HiArrowRight aria-hidden />
+              </Link>
+            </div>
+            <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 leading-normal shadow-sm">
+              <h3 className="text-xl font-bold text-blue-950">Postgraduate theses</h3>
+              <p className="mt-2 text-slate-600">M.Sc. dissertations and Ph.D. theses, with their supervisors.</p>
+              <Link
+                href={THESES_PATH}
+                className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary hover:underline"
+              >
+                Browse theses <HiArrowRight aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <NewsRow id="latest" title="Latest student news" items={latestNews} />
+        <NewsRow id="life" title="Student life" items={STUDENT_LIFE.map(getStory)} />
+      </div>
+
+      <ResourcesCta />
+    </main>
+  );
+}
+
+function NewsRow({ id, title, items }: { id: string; title: string; items: ReturnType<typeof toNewsCard>[] }) {
+  return (
+    <section aria-labelledby={`${id}-heading`} className="pt-16">
+      <div className="flex items-end justify-between gap-4 border-b border-slate-200 pb-3">
+        <h2 id={`${id}-heading`} className={HEADING}>
+          {title}
+        </h2>
+        {id === "latest" && (
+          <Link href={NEWS_PATH} className="shrink-0 text-sm font-semibold text-primary hover:underline">
+            All news
+          </Link>
+        )}
+      </div>
+      <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((news) => (
+          <li key={news.slug}>
+            <NewsCard news={news} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
