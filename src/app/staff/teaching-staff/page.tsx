@@ -15,11 +15,7 @@ export default function TeachingStaffPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-secondary/20 blur-3xl"
-          aria-hidden
-        />
+      <section className="bg-blue-900 text-white">
         <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-6 sm:px-6 lg:px-8 lg:pb-20">
           <div className="[&_a]:!text-blue-100 [&_nav]:!mt-0 [&_ol]:!px-0 [&_svg]:!text-blue-300">
             <Breadcrumbs array={[{ title: "Teaching Staff", href: "/staff/teaching-staff" }]} />
