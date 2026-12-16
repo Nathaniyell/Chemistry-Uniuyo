@@ -6,4 +6,4 @@ export { default as QuickLinkComp } from "./Footer/QuickLinkComp";
 
 export { default as Breadcrumbs } from "./breadcrumbs";
 
-export { Main, Div, Button } from "./HTMLTags";
+export { Main, Button } from "./HTMLTags";

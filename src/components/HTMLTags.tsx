@@ -1,6 +1,5 @@
 "use client";
 
-import clsx from "clsx";
 import React from "react";
 
 import { MdOutlineKeyboardDoubleArrowRight } from "react-icons/md";
@@ -10,18 +9,6 @@ export const Main = ({ children }: { children?: React.ReactNode }) => (
   <main className="flex min-h-[80vh] flex-col items-center gap-4 w-full mt-20 lg:mt-24">
     {children}
   </main>
-);
-
-export const Div = ({
-  className,
-  children,
-}: {
-  className?: string;
-  children?: React.ReactNode;
-}) => (
-  <section className={clsx("w-full flex gap-3 p-2 py-3 rounded-md", className)}>
-    {children}
-  </section>
 );
 
 interface ButtonProps {

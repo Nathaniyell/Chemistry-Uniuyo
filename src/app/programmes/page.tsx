@@ -1,42 +1,120 @@
-import { Button, Div, Main } from "@/components";
+import type { Metadata } from "next";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import React from "react";
+import { HiArrowRight } from "react-icons/hi2";
+import { Breadcrumbs } from "@/components";
+import ResourcesCta from "@/components/ResourcesCta";
+import { postgraduateFields } from "@/lib/postgraduateCourses";
+import bscPhoto from "@/public/images/convocation/undergraduate-convo8.jpg";
+import phdPhoto from "@/public/images/convocation/phd1.jpg";
 
-export default function page() {
+const PATH = "/programmes";
+
+export const metadata: Metadata = {
+  title: "Programmes",
+  description:
+    "Study chemistry at the University of Uyo: the four-year B.Sc., and M.Sc. and Ph.D. degrees in seven specialisations.",
+  alternates: { canonical: PATH },
+};
+
+type Programme = {
+  level: string;
+  title: string;
+  text: string;
+  href: string;
+  image: StaticImageData;
+  alt: string;
+  imageClassName?: string;
+  facts: { label: string; value: string }[];
+};
+
+const PROGRAMMES: Programme[] = [
+  {
+    level: "Undergraduate",
+    title: "B.Sc. Chemistry",
+    text: "A grounding in chemical principles, laboratory technique and practical application.",
+    href: "/programmes/undergraduate",
+    image: bscPhoto,
+    alt: "Chemistry graduates in academic gowns at the 2024 convocation",
+    facts: [
+      { label: "Length", value: "4 years, or 3 by Direct Entry" },
+      { label: "Training", value: "SIWES industrial placement in third year" },
+      { label: "Research", value: "Final-year project" },
+    ],
+  },
+  {
+    level: "Postgraduate",
+    title: "M.Sc. and Ph.D. Chemistry",
+    text: "Advanced courses and supervised research for careers in industry, research and teaching.",
+    href: "/programmes/postgraduate",
+    image: phdPhoto,
+    alt: "Two Ph.D. graduates in red gowns with a member of staff at the 2024 convocation",
+    imageClassName: "object-[50%_70%]",
+    facts: [
+      { label: "To apply", value: "A B.Sc. for the M.Sc., or an M.Sc. for the Ph.D." },
+      {
+        label: "Fields",
+        value: postgraduateFields.map((field) => field.replace(" Chemistry", "")).join(", "),
+      },
+      { label: "Research", value: "Dissertation (M.Sc.) or thesis (Ph.D.)" },
+    ],
+  },
+];
+
+export default function ProgrammesPage() {
   return (
-    <Main>
-      <section className="w-full bg-blue-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="py-12 md:py-16 px-4 text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-blue-950 mb-8">
-              Academic Programmes
-            </h1>
-            <p className="max-w-3xl mx-auto text-gray-600 text-lg">
-              Discover our comprehensive undergraduate and postgraduate programmes designed to nurture the next generation of chemistry professionals and researchers.
-            </p>
+    <main className="min-h-screen">
+      <section className="bg-blue-900 text-white">
+        <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pb-16">
+          <div className="[&_a]:!text-blue-100 [&_nav]:!mt-0 [&_ol]:!px-0 [&_svg]:!text-blue-300">
+            <Breadcrumbs array={[{ title: "Programmes", href: PATH }]} />
           </div>
+          <h1 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Programmes</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-blue-100">
+            Study chemistry from your first degree to a doctorate. Choose a programme to see its entry rules, length
+            and courses.
+          </p>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-12">
-        <Div className="flex-col sm:flex-row gap-8 justify-center">
-          <ProgrammeButton programme="undergraduate" />
-          <ProgrammeButton programme="postgraduate" />
-        </Div>
-      </section>
-    </Main>
+      <ul className="mx-auto grid max-w-7xl gap-6 px-4 pt-12 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-8">
+        {PROGRAMMES.map((programme) => (
+          <li key={programme.href}>
+            <Link
+              href={programme.href}
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white leading-normal shadow-sm transition hover:border-primary/40 hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30"
+            >
+              <Image
+                src={programme.image}
+                alt={programme.alt}
+                priority
+                placeholder="blur"
+                sizes="(max-width: 1024px) 100vw, 620px"
+                className={`aspect-[16/9] w-full object-cover ${programme.imageClassName ?? ""}`}
+              />
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
+                <p className="text-sm font-semibold text-orange-700">{programme.level}</p>
+                <h2 className="mt-1 text-2xl font-bold text-blue-950 group-hover:text-primary">{programme.title}</h2>
+                <p className="mt-3 leading-relaxed text-slate-600">{programme.text}</p>
+                <dl className="mt-5 divide-y divide-slate-200 border-t border-slate-200 text-sm">
+                  {programme.facts.map((fact) => (
+                    <div key={fact.label} className="grid grid-cols-[5rem_1fr] gap-4 py-3">
+                      <dt className="text-slate-600">{fact.label}</dt>
+                      <dd className="font-semibold text-blue-950">{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary">
+                  Entry rules and courses
+                  <HiArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden />
+                </span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <ResourcesCta />
+    </main>
   );
 }
-
-const ProgrammeButton = ({ programme }: { programme: string }) => (
-  <Button className="w-full sm:w-[300px] h-40 bg-blue-50 bg-opacity-70 hover:bg-opacity-40 border-0 hover:border-primary hover:border hover:text-primary">
-    <Link href={`/programmes/${programme}`} className="w-full">
-      <h2 className="capitalize font-bold text-xl">{programme}</h2>
-      <p className="text-sm text-gray-600 mt-2">
-        {programme === "undergraduate"
-          ? "Four-year B.Sc. Chemistry programme"
-          : "M.Sc. and Ph.D. programmes in Chemistry"}
-      </p>
-    </Link>
-  </Button>
-);
