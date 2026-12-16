@@ -31,13 +31,19 @@ import {
   getPositions,
   getProfileImage,
   getProfileParagraphs,
-  getPublications,
   getRank,
   getResearchAreas,
   isEducation,
   type Lecturer,
 } from "@/lib/lecturers";
-import { getThesesSupervisedBy, type Thesis } from "@/lib/research";
+import PublicationItem from "@/components/Research/PublicationItem";
+import {
+  getPublicationsBy,
+  getPublicationsHref,
+  getThesesSupervisedBy,
+  type StaffPublication,
+  type Thesis,
+} from "@/lib/research";
 
 type Props = { params: { slug: string } };
 
@@ -94,7 +100,7 @@ export default function LecturerProfilePage({ params }: Props) {
   const education = experience.filter((e) => isEducation(e.title));
   const awards = getAwards(lecturer);
   const collaborators = getCollaborators(lecturer);
-  const publications = getPublications(lecturer);
+  const publications = getPublicationsBy(lecturer);
   const theses = getThesesSupervisedBy(lecturer);
   const { previous, next } = getAdjacentLecturers(lecturer);
 
@@ -351,8 +357,8 @@ export default function LecturerProfilePage({ params }: Props) {
           )}
 
           {publications.length > 0 && (
-            <Section id="publications" title="Selected publications" count={publications.length}>
-              <PublicationList publications={publications} />
+            <Section id="publications" title="Publications" count={publications.length}>
+              <PublicationList publications={publications} allHref={getPublicationsHref(lecturer)} />
             </Section>
           )}
 
@@ -438,30 +444,26 @@ function Timeline({ items }: { items: { primary: string; secondary?: string; met
   );
 }
 
-const INITIAL_PUBLICATIONS = 8;
+const LATEST_PUBLICATIONS = 8;
 
-function PublicationList({ publications }: { publications: string[] }) {
-  const head = publications.slice(0, INITIAL_PUBLICATIONS);
-  const rest = publications.slice(INITIAL_PUBLICATIONS);
-  const item = (title: string, n: number) => (
-    <li key={n} className="flex gap-4 text-slate-700">
-      <span className="w-6 shrink-0 text-right text-sm font-semibold tabular-nums text-slate-400">{n}</span>
-      <span>{title}</span>
-    </li>
-  );
-
+function PublicationList({ publications, allHref }: { publications: StaffPublication[]; allHref: string }) {
   return (
     <>
-      <ol className="flex flex-col gap-4">{head.map((t, i) => item(t, i + 1))}</ol>
-      {rest.length > 0 && (
-        // Native <details> keeps this a server component and works without JavaScript.
-        <details className="group mt-4">
-          <summary className="cursor-pointer list-none text-sm font-semibold text-primary hover:underline [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">Show all {publications.length} publications</span>
-            <span className="hidden group-open:inline">Show fewer</span>
-          </summary>
-          <ol className="mt-4 flex flex-col gap-4">{rest.map((t, i) => item(t, i + 1 + INITIAL_PUBLICATIONS))}</ol>
-        </details>
+      <ul className="-my-5 divide-y divide-slate-200">
+        {publications.slice(0, LATEST_PUBLICATIONS).map((p) => (
+          <li key={p.id} className="flex gap-5 py-5">
+            <span className="shrink-0 font-semibold tabular-nums text-slate-500">{p.year}</span>
+            <PublicationItem publication={p} />
+          </li>
+        ))}
+      </ul>
+      {publications.length > LATEST_PUBLICATIONS && (
+        <Link
+          href={allHref}
+          className="mt-8 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+        >
+          See all {publications.length} publications <HiArrowRight aria-hidden />
+        </Link>
       )}
     </>
   );
