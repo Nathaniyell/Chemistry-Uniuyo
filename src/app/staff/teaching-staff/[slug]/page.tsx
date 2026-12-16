@@ -15,6 +15,7 @@ import {
   HiMapPin,
 } from "react-icons/hi2";
 import { Breadcrumbs } from "@/components";
+import Accordion from "@/components/Accordion";
 import { getUnitStyle } from "@/components/staff/unitStyles";
 import placeholder from "@/public/empty-user.jpg";
 import {
@@ -265,7 +266,7 @@ export default function LecturerProfilePage({ params }: Props) {
           )}
         </aside>
 
-        <div className="flex min-w-0 flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-4">
           {isSparse && (
             <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900">
               <p className="font-semibold">This profile is being updated.</p>
@@ -277,18 +278,18 @@ export default function LecturerProfilePage({ params }: Props) {
           )}
 
           {paragraphs.length > 0 && (
-            <Section id="overview" title="Overview">
+            <Accordion id="overview" defaultOpen={sections[0].id === "overview"} title="Overview">
               <div className="flex flex-col gap-4 text-[17px] leading-relaxed text-slate-700">
                 {paragraphs.map((p, i) => (
                   // Profile text is authored in lecturersData and may contain <i> for species names.
                   <p key={i} dangerouslySetInnerHTML={{ __html: p }} />
                 ))}
               </div>
-            </Section>
+            </Accordion>
           )}
 
           {(areas.length > 0 || projects.length > 0) && (
-            <Section id="research" title="Research">
+            <Accordion id="research" defaultOpen={sections[0].id === "research"} title="Research">
               {areas.length > 0 && (
                 <>
                   <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-500">Interests</h3>
@@ -316,23 +317,23 @@ export default function LecturerProfilePage({ params }: Props) {
                   </ul>
                 </>
               )}
-            </Section>
+            </Accordion>
           )}
 
           {career.length > 0 && (
-            <Section id="career" title="Career & Appointments">
+            <Accordion id="career" defaultOpen={sections[0].id === "career"} title="Career & Appointments">
               <Timeline items={career.map((e) => ({ primary: e.title, meta: e.year }))} />
-            </Section>
+            </Accordion>
           )}
 
           {education.length > 0 && (
-            <Section id="education" title="Education">
+            <Accordion id="education" defaultOpen={sections[0].id === "education"} title="Education">
               <Timeline items={education.map((e) => ({ primary: e.title, meta: e.year }))} />
-            </Section>
+            </Accordion>
           )}
 
           {awards.length > 0 && (
-            <Section id="awards" title="Selected awards">
+            <Accordion id="awards" defaultOpen={sections[0].id === "awards"} title="Selected awards">
               <Timeline
                 items={awards.map((a) => ({
                   primary: a.type,
@@ -340,11 +341,11 @@ export default function LecturerProfilePage({ params }: Props) {
                   meta: a.year,
                 }))}
               />
-            </Section>
+            </Accordion>
           )}
 
           {collaborators.length > 0 && (
-            <Section id="collaborators" title="Research collaborators">
+            <Accordion id="collaborators" defaultOpen={sections[0].id === "collaborators"} title="Research collaborators">
               <ul className="grid gap-3 sm:grid-cols-2">
                 {collaborators.map((c, i) => (
                   <li key={i} className="rounded-xl border border-slate-200 p-4">
@@ -353,19 +354,19 @@ export default function LecturerProfilePage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            </Section>
+            </Accordion>
           )}
 
           {publications.length > 0 && (
-            <Section id="publications" title="Publications" count={publications.length}>
+            <Accordion id="publications" defaultOpen={sections[0].id === "publications"} title="Publications" summary={`${publications.length}`}>
               <PublicationList publications={publications} allHref={getPublicationsHref(lecturer)} />
-            </Section>
+            </Accordion>
           )}
 
           {theses.length > 0 && (
-            <Section id="theses" title="Theses supervised" count={theses.length}>
+            <Accordion id="theses" defaultOpen={sections[0].id === "theses"} title="Theses supervised" summary={`${theses.length}`}>
               <ThesisList theses={theses} />
-            </Section>
+            </Accordion>
           )}
 
           <ProfileNav previous={previous} next={next} />
@@ -397,32 +398,6 @@ function ContactRow({ icon: Icon, label, children }: { icon: IconType; label: st
         <dd className="mt-0.5 text-slate-700">{children}</dd>
       </div>
     </div>
-  );
-}
-
-function Section({
-  id,
-  title,
-  count,
-  children,
-}: {
-  id: string;
-  title: string;
-  count?: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-heading`}
-      className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
-    >
-      <h2 id={`${id}-heading`} className="mb-5 flex items-center gap-2 text-xl font-bold text-blue-950">
-        {title}
-        {count !== undefined && <span className="text-sm font-normal text-slate-400">{count}</span>}
-      </h2>
-      {children}
-    </section>
   );
 }
 
