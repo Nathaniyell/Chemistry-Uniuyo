@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi2";
 import { Breadcrumbs } from "@/components";
 import CourseTable from "@/components/Programmes/CourseTable";
+import LevelAccordion from "@/components/Programmes/LevelAccordion";
 import { undergraduateLevels } from "@/lib/undergraduateCourses";
 import graduatesPhoto from "@/public/images/convocation/undergraduate-convo8.jpg";
 
@@ -119,33 +120,27 @@ export default function UndergraduatePage() {
           <h2 id="courses-heading" className={HEADING}>
             Courses
           </h2>
-          <nav aria-label="Jump to a level" className="mt-6 flex flex-wrap gap-2">
-            {undergraduateLevels.map(({ level }) => (
-              <a
-                key={level}
-                href={`#level-${level}`}
-                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold leading-normal text-blue-950 transition hover:border-primary hover:text-primary"
-              >
-                {level} level
-              </a>
-            ))}
-          </nav>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600">
             &ldquo;Needs&rdquo; lists the courses to pass first. Electives are not counted in the unit
             totals.
           </p>
 
-          {undergraduateLevels.map(({ level, firstSemester, secondSemester }) => (
-            <section key={level} id={`level-${level}`} aria-labelledby={`level-${level}-heading`} className="scroll-mt-28 pt-10">
-              <h3 id={`level-${level}-heading`} className="text-xl font-bold text-blue-950">
-                {level} level
-              </h3>
-              <div className="mt-4 grid items-start gap-6 lg:grid-cols-2">
-                <CourseTable title="First semester" courses={firstSemester} />
-                <CourseTable title="Second semester" courses={secondSemester} />
-              </div>
-            </section>
-          ))}
+          <div className="mt-6 space-y-4">
+            {undergraduateLevels.map(({ level, firstSemester, secondSemester }, i) => (
+              <LevelAccordion
+                key={level}
+                id={`level-${level}`}
+                title={`${level} level`}
+                summary={`${firstSemester.length + secondSemester.length} courses`}
+                defaultOpen={i === 0}
+              >
+                <div className="grid items-start gap-6 lg:grid-cols-2">
+                  <CourseTable title="First semester" courses={firstSemester} />
+                  <CourseTable title="Second semester" courses={secondSemester} />
+                </div>
+              </LevelAccordion>
+            ))}
+          </div>
         </section>
 
         <section aria-labelledby="related-heading" className="pt-16">
