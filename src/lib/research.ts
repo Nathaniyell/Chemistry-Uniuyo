@@ -1,12 +1,15 @@
+import fetchedPublications from "./fetchedPublications.json";
 import staffData from "./lecturersData";
 import { getDisplayName, getLecturerBySlug, getLecturerHref, getPublications, type Lecturer } from "./lecturers";
-import { THESES_PATH } from "./researchPaths";
+import { RESEARCH_PATH, THESES_PATH } from "./researchPaths";
 import { slugify } from "./staffPaths";
 import { theses, type ResearchField, type Supervisor, type ThesisRecord } from "./thesesData";
 
 /**
- * Everything the research pages show. There are two sources, each edited in one place only:
- * theses in `thesesData`, and staff papers in each person's `publications` in `lecturersData`.
+ * Everything the research pages show:
+ *   - theses come from `thesesData`
+ *   - staff papers come from each person's `publications` in `lecturersData`, plus those found
+ *     through their ORCID iD by scripts/update-publications.mjs (`fetchedPublications.json`)
  */
 
 /* ------------------------------------------------------------------ */
@@ -184,31 +187,71 @@ function parseCitation(raw: string): Omit<StaffPublication, "id" | "staff"> {
   return { authors: "", year: citation.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? "", title: citation, source: "", url };
 }
 
-const titleWords = (title: string) => new Set(title.toLowerCase().match(/[a-z0-9]+/g) ?? []);
+const wordCache = new Map<string, Set<string>>();
 
-/** Co-authors each list the same paper, often with small spelling differences. */
+function titleWords(title: string) {
+  let words = wordCache.get(title);
+  if (!words) wordCache.set(title, (words = new Set(title.toLowerCase().match(/[a-z0-9]+/g) ?? [])));
+  return words;
+}
+
+/**
+ * "94-96" from "World Journal, 14 (1b): 94 – 96", or the article number from "Journal, 280: 114031".
+ * Pages starting at 1 are ignored: they are usually temporary, from before the issue was printed.
+ */
+function getPages(source: string) {
+  const range = source.match(/(\d+)\s*[-–]\s*(\d+)\s*$/);
+  if (range) return Number(range[1]) === 1 ? undefined : `${Number(range[1])}-${Number(range[2])}`;
+  return source.match(/\b\d{5,}$/)?.[0];
+}
+
+/**
+ * The same paper can come from several co-authors and from OpenAlex, often spelled slightly
+ * differently. Different papers can also have nearly the same title ("…in water samples" and
+ * "…in fish samples"), so page numbers decide when the titles are close but not identical.
+ */
 function isSamePaper(a: StaffPublication, b: StaffPublication) {
-  if (Math.abs(Number(a.year) - Number(b.year)) > 1) return false;
+  const yearGap = Math.abs(Number(a.year) - Number(b.year));
+  if (yearGap > 2) return false;
+
   const wordsA = titleWords(a.title);
   const wordsB = titleWords(b.title);
   const shared = Array.from(wordsA).filter((w) => wordsB.has(w)).length;
-  return shared / (wordsA.size + wordsB.size - shared) >= 0.8;
+  const similarity = shared / (wordsA.size + wordsB.size - shared);
+
+  if (similarity < 0.6) return false;
+  const pagesA = getPages(a.source);
+  const pagesB = getPages(b.source);
+  if (pagesA && pagesB) return pagesA === pagesB || (similarity >= 0.9 && yearGap <= 1);
+  return similarity >= (yearGap === 0 ? 0.7 : 0.9);
 }
 
 function collectPublications(): StaffPublication[] {
   const papers: StaffPublication[] = [];
-  for (const lecturer of staffData) {
-    const person = staffLink(lecturer);
-    for (const raw of getPublications(lecturer)) {
-      const paper: StaffPublication = { id: `p${papers.length}`, ...parseCitation(raw), staff: [person] };
-      const existing = papers.find((p) => isSamePaper(p, paper));
-      if (!existing) {
-        papers.push(paper);
-        continue;
-      }
-      existing.url ??= paper.url;
-      if (!existing.staff.some((s) => s.href === person.href)) existing.staff.push(person);
+
+  const add = (paper: StaffPublication) => {
+    const existing = papers.find((p) => isSamePaper(p, paper));
+    if (!existing) {
+      papers.push(paper);
+      return;
     }
+    existing.url ??= paper.url;
+    existing.authors ||= paper.authors;
+    existing.source ||= paper.source;
+    paper.staff.forEach((person) => {
+      if (!existing.staff.some((s) => s.href === person.href)) existing.staff.push(person);
+    });
+  };
+
+  // Fetched papers go first because their details are the publisher's own.
+  for (const { staff, ...paper } of fetchedPublications as (Omit<StaffPublication, "staff"> & { staff: string[] })[]) {
+    const people = staff.map(getLecturerBySlug).filter((l): l is Lecturer => l !== undefined);
+    if (people.length > 0) add({ ...paper, staff: people.map(staffLink) });
+  }
+  for (const lecturer of staffData) {
+    getPublications(lecturer).forEach((raw, i) =>
+      add({ id: `${slugify(lecturer.fullName)}-${i}`, ...parseCitation(raw), staff: [staffLink(lecturer)] })
+    );
   }
   return papers.sort((a, b) => b.year.localeCompare(a.year));
 }
@@ -217,3 +260,12 @@ const allPublications = collectPublications();
 
 /** Newest first, with papers listed by several members of staff merged into one. */
 export const getStaffPublications = () => allPublications;
+
+export const getPublicationsBy = (lecturer: Lecturer) => {
+  const href = getLecturerHref(lecturer);
+  return allPublications.filter((p) => p.staff.some((s) => s.href === href));
+};
+
+/** The research page, already filtered to one person. */
+export const getPublicationsHref = (lecturer: Lecturer) =>
+  `${RESEARCH_PATH}?${new URLSearchParams({ staff: staffLink(lecturer).name })}`;
