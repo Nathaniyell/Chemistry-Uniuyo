@@ -1,0 +1,51 @@
+# Looks for new staff papers on the 1st of each month and opens a pull request with them.
+# To run it at any time: Actions tab > Update staff publications > Run workflow.
+#
+# Needs one setting: Settings > Actions > General > Workflow permissions >
+# "Allow GitHub Actions to create and approve pull requests".
+name: Update staff publications
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update-publications
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRANCH: update-publications
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Fetch papers
+        run: SUMMARY_FILE="$RUNNER_TEMP/summary.md" node scripts/update-publications.mjs
+
+      - name: Open or update the pull request
+        run: |
+          if git diff --quiet -- src/lib/fetchedPublications.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add src/lib/fetchedPublications.json
+          git commit -m "Update staff publications"
+          git push --force origin "$BRANCH"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr create --base "$GITHUB_REF_NAME" --head "$BRANCH" --title "Update staff publications" --body-file "$RUNNER_TEMP/summary.md"
+          fi
