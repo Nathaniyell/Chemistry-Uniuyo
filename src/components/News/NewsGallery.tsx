@@ -17,9 +17,12 @@ export default function NewsGallery({ photos, title }: { photos: StaticImageData
   const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
 
   useEffect(() => {
-    thumbs.current
-      ?.querySelector<HTMLElement>(`[data-index="${index}"]`)
-      ?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    // Moves the strip only: scrollIntoView would also scroll the page, hiding the story's title on load.
+    const strip = thumbs.current;
+    const thumb = strip?.querySelector<HTMLElement>(`[data-index="${index}"]`);
+    if (!strip || !thumb) return;
+    const left = strip.scrollLeft + thumb.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollTo({ left: left - (strip.clientWidth - thumb.clientWidth) / 2, behavior: "smooth" });
   }, [index]);
 
   if (count === 0) return null;
@@ -30,8 +33,9 @@ export default function NewsGallery({ photos, title }: { photos: StaticImageData
       aria-roledescription="carousel"
       aria-label={`Photos: ${title}`}
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") go(index - 1);
-        if (e.key === "ArrowRight") go(index + 1);
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault(); // Otherwise the browser scrolls the strip as well.
+        go(e.key === "ArrowLeft" ? index - 1 : index + 1);
       }}
     >
       <div className="group relative aspect-[16/10] w-full overflow-hidden bg-slate-200">
