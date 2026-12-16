@@ -91,9 +91,9 @@ const PROGRAMMES = [
     level: "Postgraduate",
     degree: "M.Sc. & Ph.D.",
     summary:
-      "Research degrees with specialisations in Industrial, Environmental, Physical, Organic, Inorganic and Analytical Chemistry.",
+      "Research degrees with specialisations in Industrial, Environmental, Physical, Organic, Inorganic, Analytical and Polymer Chemistry.",
     href: "/programmes/postgraduate",
-    tags: ["6 specialisations", "Research-led", "Supervised theses"],
+    tags: ["7 specialisations", "Research-led", "Supervised theses"],
   },
 ];
 
