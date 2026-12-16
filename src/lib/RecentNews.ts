@@ -1125,6 +1125,7 @@ export const recentNews: recentNewsTypes[] = [
       "\nAs these fresh graduates embark on new paths, whether in industry, academia, or advanced research, the University of Uyo community eagerly anticipates their future contributions to chemistry and the broader scientific world. This convocation marks a significant milestone in their careers and the beginning of their journey as ambassadors of scientific advancement. Congratulations to the B.Sc. Chemistry Class of 2021/2022!",
     ],
     pictures: [
+      convocationBSC8,
       convocationBSC,
       convocationBSC1,
       convocationBSC2,
@@ -1133,7 +1134,6 @@ export const recentNews: recentNewsTypes[] = [
       convocationBSC5,
       convocationBSC6,
       convocationBSC7,
-      convocationBSC8,
       convocationBSC10,
     ],
   },
