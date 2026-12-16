@@ -11,7 +11,7 @@ import { motion } from "framer-motion";
 import { animateDiv } from "@/lib/framerAnimation";
 
 export default function Postgraduate() {
-  const [programmeType, setProgrammeType] = useState("msc");
+  const [programmeType, setProgrammeType] = useState<"msc" | "phd">("msc");
   return (
     <section className="w-full space-y-8">
       <header className="w-full flex items-center gap-2">
