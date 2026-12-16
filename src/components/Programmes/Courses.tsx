@@ -6,16 +6,6 @@ import { ElementType } from "react";
 import { MinusCircleIcon, PlusCircleIcon } from "@heroicons/react/24/outline";
 import React from "react";
 import clsx from "clsx";
-import {
-  level100courses,
-  level100coursesSecond,
-  level200courses,
-  level200coursesSecond,
-  level300courses,
-  level300coursesSecond,
-  level400courses,
-  level400coursesSecond,
-} from "@/lib";
 import { CourseByLevelProps, SemesterType } from "@/types";
 import {
   analyticalPhdCourseOne,
@@ -52,16 +42,20 @@ import {
   polymerMscCourseTwo,
 } from "@/lib/msc";
 
-type CoursesProps = {
-  Icon: ElementType;
-  heading: string;
-  type?: string;
-};
+const FIELDS = [
+  { name: "Analytical Chemistry", msc: [analyticalMscCourseOne, analyticalMscCourseTwo], phd: [analyticalPhdCourseOne, analyticalPhdCourseTwo] },
+  { name: "Environmental Chemistry", msc: [environmentalMscCourseOne, environmentalMscCourseTwo], phd: [environmentalPhdCourseOne, environmentalPhdCourseTwo] },
+  { name: "Industrial Chemistry", msc: [industrialMscCourseOne, industrialMscCourseTwo], phd: [industrialPhdCourseOne, industrialPhdCourseTwo] },
+  { name: "Inorganic Chemistry", msc: [inorganicMscCourseOne, inorganicMscCourseTwo], phd: [inorganicPhdCourseOne, inorganicPhdCourseTwo] },
+  { name: "Organic Chemistry", msc: [organicMscCourseOne, organicMscCourseTwo], phd: [organicPhdCourseOne, organicPhdCourseTwo] },
+  { name: "Physical Chemistry", msc: [physicalMscCourseOne, physicalMscCourseTwo], phd: [physicalPhdCourseOne, physicalPhdCourseTwo] },
+  { name: "Polymer Chemistry", msc: [polymerMscCourseOne, polymerMscCourseTwo], phd: [polymerPhdCourseOne, polymerPhdCourseTwo] },
+];
 
-export default function Courses({ Icon, heading, type = "bsc" }: CoursesProps) {
-  const [currentCourseByLevel, setCurrentCourseByLevel] = React.useState({
-    courses: "100_level",
-  });
+type CoursesProps = { Icon: ElementType; heading: string; type: "msc" | "phd" };
+
+export default function Courses({ Icon, heading, type }: CoursesProps) {
+  const [currentCourseByLevel, setCurrentCourseByLevel] = React.useState({ courses: "" });
   return (
     <Div className="self-start bg-blue-50 flex-col my-12 overflow-hidden">
       <Div className="bg-white w-full items-center">
@@ -69,202 +63,17 @@ export default function Courses({ Icon, heading, type = "bsc" }: CoursesProps) {
         <h3 className="capitalize text-xl !font-bold">{heading}</h3>
       </Div>
 
-      <CourseByLevel
-        level={
-          type === "phd" || type === "msc"
-            ? "Analytical Chemistry"
-            : "100 level"
-        }
-        firstSemesterArray={
-          type === "phd"
-            ? analyticalPhdCourseOne
-            : type === "msc"
-            ? analyticalMscCourseOne
-            : level100courses
-        }
-        secondSemesterArray={
-          type === "phd"
-            ? analyticalPhdCourseTwo
-            : type === "msc"
-            ? analyticalMscCourseTwo
-            : level100coursesSecond
-        }
-        thirdSemesterArray={
-          type === "phd"
-            ? phdCourseThreeToSix
-            : type === "msc"
-            ? mscCourseThreeToSix
-            : undefined
-        }
-        currentCourseByLevel={currentCourseByLevel}
-        setCurrentCourseByLevel={setCurrentCourseByLevel}
-      />
-
-      <CourseByLevel
-        level={
-          type === "phd" || type === "msc"
-            ? "Environmental Chemistry"
-            : "200 level"
-        }
-        firstSemesterArray={
-          type === "phd"
-            ? environmentalPhdCourseOne
-            : type === "msc"
-            ? environmentalMscCourseOne
-            : level200courses
-        }
-        secondSemesterArray={
-          type === "phd"
-            ? environmentalPhdCourseTwo
-            : type === "msc"
-            ? environmentalMscCourseTwo
-            : level200coursesSecond
-        }
-        thirdSemesterArray={
-          type === "phd"
-            ? phdCourseThreeToSix
-            : type === "msc"
-            ? mscCourseThreeToSix
-            : undefined
-        }
-        currentCourseByLevel={currentCourseByLevel}
-        setCurrentCourseByLevel={setCurrentCourseByLevel}
-      />
-
-      <CourseByLevel
-        level={
-          type === "phd" || type === "msc"
-            ? "Industrial Chemistry"
-            : "300 level"
-        }
-        firstSemesterArray={
-          type === "phd"
-            ? industrialPhdCourseOne
-            : type === "msc"
-            ? industrialMscCourseOne
-            : level300courses
-        }
-        secondSemesterArray={
-          type === "phd"
-            ? industrialPhdCourseTwo
-            : type === "msc"
-            ? industrialMscCourseTwo
-            : level300coursesSecond
-        }
-        thirdSemesterArray={
-          type === "phd"
-            ? phdCourseThreeToSix
-            : type === "msc"
-            ? mscCourseThreeToSix
-            : undefined
-        }
-        currentCourseByLevel={currentCourseByLevel}
-        setCurrentCourseByLevel={setCurrentCourseByLevel}
-      />
-
-      <CourseByLevel
-        level={
-          type === "phd" || type === "msc" ? "Inorganic Chemistry" : "400 level"
-        }
-        firstSemesterArray={
-          type === "phd"
-            ? inorganicPhdCourseOne
-            : type === "msc"
-            ? inorganicMscCourseOne
-            : level400courses
-        }
-        secondSemesterArray={
-          type === "phd"
-            ? inorganicPhdCourseTwo
-            : type === "msc"
-            ? inorganicMscCourseTwo
-            : level400coursesSecond
-        }
-        thirdSemesterArray={
-          type === "phd"
-            ? phdCourseThreeToSix
-            : type === "msc"
-            ? mscCourseThreeToSix
-            : undefined
-        }
-        currentCourseByLevel={currentCourseByLevel}
-        setCurrentCourseByLevel={setCurrentCourseByLevel}
-      />
-
-      {(type === "phd" || type === "msc") && (
+      {FIELDS.map((field) => (
         <CourseByLevel
-          level={"Organic Chemistry"}
-          firstSemesterArray={
-            type == "phd" ? organicPhdCourseOne : organicMscCourseOne
-          }
-          secondSemesterArray={
-            type === "phd"
-              ? organicPhdCourseTwo
-              : type === "msc"
-              ? organicMscCourseTwo
-              : []
-          }
-          thirdSemesterArray={
-            type === "phd"
-              ? phdCourseThreeToSix
-              : type === "msc"
-              ? mscCourseThreeToSix
-              : undefined
-          }
+          key={field.name}
+          level={field.name}
+          firstSemesterArray={field[type][0]}
+          secondSemesterArray={field[type][1]}
+          thirdSemesterArray={type === "phd" ? phdCourseThreeToSix : mscCourseThreeToSix}
           currentCourseByLevel={currentCourseByLevel}
           setCurrentCourseByLevel={setCurrentCourseByLevel}
         />
-      )}
-
-      {(type === "phd" || type === "msc") && (
-        <CourseByLevel
-          level={"Physical Chemistry"}
-          firstSemesterArray={
-            type == "phd" ? physicalPhdCourseOne : physicalMscCourseOne
-          }
-          secondSemesterArray={
-            type === "phd"
-              ? physicalPhdCourseTwo
-              : type === "msc"
-              ? physicalMscCourseTwo
-              : []
-          }
-          thirdSemesterArray={
-            type === "phd"
-              ? phdCourseThreeToSix
-              : type === "msc"
-              ? mscCourseThreeToSix
-              : undefined
-          }
-          currentCourseByLevel={currentCourseByLevel}
-          setCurrentCourseByLevel={setCurrentCourseByLevel}
-        />
-      )}
-
-      {(type === "phd" || type === "msc") && (
-        <CourseByLevel
-          level={"Polymer Chemistry"}
-          firstSemesterArray={
-            type == "phd" ? polymerPhdCourseOne : polymerMscCourseOne
-          }
-          secondSemesterArray={
-            type === "phd"
-              ? polymerPhdCourseTwo
-              : type === "msc"
-              ? polymerMscCourseTwo
-              : []
-          }
-          thirdSemesterArray={
-            type === "phd"
-              ? phdCourseThreeToSix
-              : type === "msc"
-              ? mscCourseThreeToSix
-              : undefined
-          }
-          currentCourseByLevel={currentCourseByLevel}
-          setCurrentCourseByLevel={setCurrentCourseByLevel}
-        />
-      )}
+      ))}
     </Div>
   );
 }
@@ -314,7 +123,6 @@ const CourseByLevel = ({
         value={level.trim().replaceAll(" ", "_")}
         className="hidden peer"
         onChange={handleChange}
-        defaultChecked={level.includes("100")}
       />
 
       <section className="peer-checked:h-full h-0 p-0 flex flex-col gap-8 overflow-hidden transition-all duration-300">
