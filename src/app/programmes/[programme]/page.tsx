@@ -31,7 +31,7 @@ export default function ProgrammesPage({
 
   return (
     <Main>
-      <section className="bg-gradient-to-b from-blue-50 to-white">
+      <section className="w-full bg-blue-50">
         <div className="max-w-7xl mx-auto">
           <div className="py-12 md:py-16 px-4 text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-blue-950 mb-8 capitalize">
