@@ -68,7 +68,7 @@
   {
     "id": "W7148942418",
     "title": "Formulation and evaluation of a water-based drilling mud from locally sourced materials around Akwa Ibom State of Nigeria",
-    "authors": "Ekemini B. Ituen",
+    "authors": "Ekemini B. Ituen, Anyanime Etuk, Anietie Ndarake Okon, Ubong Essien, Moses Udoisoh, Uduak Udotong, Idongesit Umana, Shuangqing Sun, Lin Yuanhua",
     "year": "2026",
     "source": "Engineering and Applied Science Letters, 9(1): 79-88",
     "url": "https://doi.org/10.30538/psrp-easl2026.0134",
@@ -90,7 +90,7 @@
   {
     "id": "W7155155537",
     "title": "Anti-inflammatory and analgesic activities of the dark glossy green leafy variety of Lasianthera africana: UHPLC-HR-ESI-MS analyses",
-    "authors": "Blessing Udoh, Emmanuel E. Essien, Bassey S. Antia, Paul S. Thomas, Marinella De Leo",
+    "authors": "Blessing Udoh, Emmanuel E. Essien, Bassey S. Antia, Paul Sunday Thomas, Marinella De Leo",
     "year": "2026",
     "source": "Journal of Ethnopharmacology, 367: 121762",
     "url": "https://doi.org/10.1016/j.jep.2026.121762",
@@ -112,9 +112,9 @@
   {
     "id": "W7161159375",
     "title": "Recent Application of Biosurfactants: unraveling their potentials towards a cleaner and sustainable environment",
-    "authors": "Onyemaechi Okezie, Augustine A. Unimke, Utibe Amos Ofon, Augusta Oluchi Mmuoegbulam, Shamsuddeen Jumande Mohammad, Sharhabil Musa Yahaya, Naseer Inuwa Durumin Iya, Abba Bashir Muhammad, Solomon E. Shaibu, Olushola S. Ayanda, Aminu Abdullahi",
+    "authors": "Onyemaechi Okezie, Augustine Agorye Unimke, Utibe Amos Ofon, Augusta Oluchi Mmuoegbulam, Shamsuddeen Jumande Mohammad, Sharhabil Musa Yahaya, Naseer Inuwa Durumin Iya, Abba Bashir Muhammad, Solomon E. Shaibu, Olushola S. Ayanda, Aminu Abdullahi",
     "year": "2026",
-    "source": "Environmental Management Engineering and Technology, 1(2): 100005",
+    "source": "Environmental Management: Engineering and Technology, 1(2): 100005",
     "url": "https://doi.org/10.1016/j.jemet.2026.100005",
     "staff": [
       "solomon-shaibu"
@@ -134,7 +134,7 @@
   {
     "id": "W7166563670",
     "title": "Hypoglycaemic activity of a chemotaxonomically relevant diosgenin triglycoside from the rhizome extract of Costus igneus Nak",
-    "authors": "Ime Robert Ekanem, Emmanuel E. Essien, Bassey S. Antia, Paul S. Thomas, Guido Flamini, Marinella De Leo",
+    "authors": "Ime Robert Ekanem, Emmanuel E. Essien, Bassey S. Antia, Paul Sunday Thomas, Guido Flamini, Marinella De Leo",
     "year": "2026",
     "source": "Biochemical Systematics and Ecology, 129: 105323",
     "url": "https://doi.org/10.1016/j.bse.2026.105323",
@@ -232,6 +232,17 @@
     ]
   },
   {
+    "id": "W7253942961",
+    "title": "Metal complexes of plant-derived ligands as adsorptive oilfield chemicals: structure, adsorption mechanisms, stability, limitations, and future directions",
+    "authors": "Theresa Uchechukwu, Ekemini B. Ituen, Anthony Uchechukwu, Uwemedimo Udo, Kennedy Ognonna, Zehu He, Lin Yuanhua",
+    "year": "2026",
+    "source": "Frontiers in Chemistry, 14: 2035551",
+    "url": "https://doi.org/10.3389/fchem.2026.2035551",
+    "staff": [
+      "ekemini-ituen"
+    ]
+  },
+  {
     "id": "W4406376702",
     "title": "Preparation, characterization of Telfairia occidentalis stem extract-silver nanocomposite and application in remediation of lead (ⅱ) ions from oilfield produced water",
     "authors": "Leonard Udochi Mgbeahuruike, Roseline Feechi Njoku-Tony, Tochukwu Ebe, Godwin Jarkwa, Emereibeole Ihediohanma, Ekemini B. Ituen, Atim Sunday Johnson, Ezirim Thank God",
@@ -248,7 +259,7 @@
     "title": "Sustainable Urban Water Management: Reuse, Recycling and Climate-Resilient Strategies",
     "authors": "Solomon E. Shaibu, Peter Oluwasayo Adigun, Nnamso D. Ibuotenang",
     "year": "2025",
-    "source": "International Journal of Scientific Research in Science Engineering and Technology, 12(1): 122-135",
+    "source": "International Journal of Scientific Research in Science, Engineering and Technology, 12(1): 122-135",
     "url": "https://doi.org/10.32628/ijsrset251217",
     "staff": [
       "solomon-shaibu"
@@ -266,32 +277,9 @@
     ]
   },
   {
-    "id": "W4407581248",
-    "title": "Broad-Based Assessment Of Water Pollution Level And Land Degradation At The Vicinity Of Ibeno Beach In Akwa Ibom State, Nigeria",
-    "authors": "U E Udoh, Anthony Paul Udoh, Imaobong Inyang Udousoro, K A Uchua",
-    "year": "2025",
-    "source": "Nigerian Journal of Chemical Research, 29(2): 073-098",
-    "url": "https://doi.org/10.4314/njcr.v29i2.2",
-    "staff": [
-      "imaobong-udousoro"
-    ]
-  },
-  {
-    "id": "W4408113466",
-    "title": "Eco-Friendly Synthesis and Characterization of Silver and Zinc Nanoparticles Using Aqueous Extract from the Bark of Antiaris toxicaria",
-    "authors": "Thomas Ndidi Asiwe, Idongesit Bassey Anweting, Atim Sunday Johnson, Nzikahyel Simon, Solomon E. Shaibu",
-    "year": "2025",
-    "source": "Communication in Physical Sciences, 12(1): 149-161",
-    "url": "https://doi.org/10.4314/cps.v12i1.12",
-    "staff": [
-      "atim-johnson",
-      "solomon-shaibu"
-    ]
-  },
-  {
     "id": "W4408118883",
     "title": "Metals Loads in Organs of Local and Poultry Gallus Gallus Domesticus and Health Implications among the Young and Old Consumers",
-    "authors": "Godwin Asukwo Ebong, Aniefiokmkpong Okokon Okon, Edidiong E. Ikpe, Helen Solomon Etuk",
+    "authors": "Godwin Asukwo Ebong, Aniefiokmkpong Okokon Okon, Edidiong Emmanuel Ikpe, Helen Solomon Etuk",
     "year": "2025",
     "source": "Universal Library of Advances in Agriculture, 01(01): 15-24",
     "url": "https://doi.org/10.70315/uloap.ulaag.2025.0101002",
@@ -314,7 +302,7 @@
   {
     "id": "W4408408345",
     "title": "Antioxidant Properties, α-Amylase and α-Glucosidase Inhibitory Activities of Maesobotrya barteri Leaves Extracts in Rats",
-    "authors": "Godwin Ndarake Enin, Basil Ita, Paul S. Thomas, Jude Efiom Okokon, Blessing Lawson, Chidera Ohanaka",
+    "authors": "Godwin Ndarake Enin, Basil Ita, Paul Sunday Thomas, Jude Efiom Okokon, Blessing Lawson, Chidera Ohanaka",
     "year": "2025",
     "source": "Sciences of Pharmacy, 4(1): 20-31",
     "url": "https://doi.org/10.58920/sciphar0401294",
@@ -390,28 +378,6 @@
     ]
   },
   {
-    "id": "W4410542203",
-    "title": "Herbal tea from processed leaves of Justicia secunda (blood leaves): Effects of drying temperature and brew conditions on total soluble solids, phenolic contents, and antioxidant capacity",
-    "authors": "Emmanuel E. Essien, V.A. Asanwana",
-    "year": "2025",
-    "source": "World Journal of Applied Science & Technology, 16(1): 57-61",
-    "url": "https://doi.org/10.4314/wojast.v16i1.57",
-    "staff": [
-      "emmanuel-essien"
-    ]
-  },
-  {
-    "id": "W4410542220",
-    "title": "Characterization of toxic metals and flame retardants in printed circuit boards from electronic waste",
-    "authors": "Solomon Chiemela Onuchukwu, Imaobong Inyang Udousoro, Ini Udofia Umoren",
-    "year": "2025",
-    "source": "World Journal of Applied Science & Technology, 16(1): 10-17",
-    "url": "https://doi.org/10.4314/wojast.v16i1.10",
-    "staff": [
-      "imaobong-udousoro"
-    ]
-  },
-  {
     "id": "W4410823588",
     "title": "Phytochemical Composition and Antioxidant Properties of Dissotis erecta (Guill. & Perr.) Dandy Flowers",
     "authors": "Basil Ita, Godwin Ndarake Enin, Itoro Udo",
@@ -426,7 +392,7 @@
   {
     "id": "W4411394020",
     "title": "Antioxidant Potential And GC-MS Profiling of an Underutilized Wild Edible Fruit Maesobotrya barteri (Baill) Hutch",
-    "authors": "Godwin Ndarake Enin, Basil Ita, Paul S. Thomas, Esther Godwin Akpan, Lucy Oluomachi Ukaegbu",
+    "authors": "Godwin Ndarake Enin, Basil Ita, Paul Sunday Thomas, Esther Godwin Akpan, Lucy Oluomachi Ukaegbu",
     "year": "2025",
     "source": "Trends in Natural Products Research, 6(2): 93-113",
     "url": "https://doi.org/10.61594/tnpr.v6(2).2025.125",
@@ -461,7 +427,7 @@
   {
     "id": "W4412502017",
     "title": "In Vitro Antioxidant and Antimicrobial Activities of Three African Spices Commonly Utilized in Postpartum Healthcare Practice in Southern Nigeria",
-    "authors": "Godwin Ndarake Enin, Anthony Ayodeji Adegoke, Alice Olok Ekwu, Kooffreh Kooffreh, Basil Ita, Itoro Nyakno Willie, Bassey S. Antia, Victoria Sunday Okono, Regina Nse Morgan, Paul S. Thomas",
+    "authors": "Godwin Ndarake Enin, Anthony Ayodeji Adegoke, Alice Olok Ekwu, Kooffreh Kooffreh, Basil Ita, Itoro Nyakno Willie, Bassey S. Antia, Victoria Sunday Okono, Regina Nse Morgan, Paul Sunday Thomas",
     "year": "2025",
     "source": "NIPES Journal of Science and Technology Research, 7(3): 140-158",
     "url": "https://doi.org/10.37933/nipes/7.3.2025.10",
@@ -621,7 +587,7 @@
   {
     "id": "W4416233112",
     "title": "Methyl eugenol dominates the leaf and floral essential oils of Ocimum tenuiflorum linn",
-    "authors": "Emmanuel E. Essien, Paul S. Thomas, Inime Ime Udoh, Blessing Udoh, A.U. Solomon, Guido Flamini",
+    "authors": "Emmanuel E. Essien, Paul Sunday Thomas, Inime Ime Udoh, Blessing Udoh, A.U. Solomon, Guido Flamini",
     "year": "2025",
     "source": "World Journal of Applied Science & Technology, 17(1): 32-35",
     "url": "https://doi.org/10.4314/wojast.v17i1.32",
@@ -676,7 +642,7 @@
   {
     "id": "W7160761005",
     "title": "The Levels of Polycyclic Aromatic Hydrocarbons (PAHS) and Some Heavy Metals in Ibagwa, River, Akwa Ibom State, Nigeria",
-    "authors": "Edidiong E. Ikpe, Anthonia Oscar Udo, Godwin Asukwo Ebong, Osagie Ferdinand Amayo, Anyanime O. Akpan, Itoro G. Udo, Uwem Udosen Ubong",
+    "authors": "Edidiong Emmanuel Ikpe, Anthonia Oscar Udo, Godwin Asukwo Ebong, Osagie Ferdinand Amayo, Anyanime O. Akpan, Itoro G. Udo, Uwem Udosen Ubong",
     "year": "2025",
     "source": "Researchers Journal of Science and Technology, 5(5): 65-81",
     "url": "https://doi.org/10.83080/rejost.vol5no5.208",
@@ -755,7 +721,7 @@
   {
     "id": "W4396871561",
     "title": "Essential oil composition of passiflora foetida L. (passifloraceae) flowers and chemical-biology study of the leaves extracts and isolated compound",
-    "authors": "Paul S. Thomas, Emmanuel E. Essien, Nsima A. Andy, Obinna U. Ama, Peace Ofonabasi Bassey, Marinella De Leo, Guido Flamini",
+    "authors": "Paul Sunday Thomas, Emmanuel E. Essien, Nsima A. Andy, Obinna U. Ama, Peace Ofonabasi Bassey, Marinella De Leo, Guido Flamini",
     "year": "2024",
     "source": "Natural Product Research, 39(16): 4836-4840",
     "url": "https://doi.org/10.1080/14786419.2024.2349248",
@@ -777,7 +743,7 @@
   {
     "id": "W4399182226",
     "title": "Evaluating the Concentration of Pb, Hg, Co, V, As, Fe, Cu, Cd, Cr, Mn, Ni, and Zn and their Potential Sources in Soil from Two Abattoirs in Itu and Ikot Ekpene Local Government Areas of Akwa Ibom State, Nigeria",
-    "authors": "Idongesit Bassey Anweting, Godwin Asukwo Ebong, Israel E. Okon, I. M. Udofia, Nathaniel Oladunni",
+    "authors": "Idongesit Bassey Anweting, Godwin Asukwo Ebong, Idongesit Edem Okon, I. M. Udofia, Nathaniel Oladunni",
     "year": "2024",
     "source": "Journal of applied science and environmental management, 28(5): 1335-1343",
     "url": "https://doi.org/10.4314/jasem.v28i5.2",
@@ -801,7 +767,7 @@
     "title": "In vivo Alpha-amylase and Alpha-glucosidase Inhibitory Potentials of Panicum maximum Jacq. (Guinea grass) Leaf Extract on Wister Rats",
     "authors": "Godwin Ndarake Enin, Jude Efiom Okokon, Enobong Mfon David, Saviour Elisha Emmanuel, Esther Michael Ekanem, Bassey S. Antia",
     "year": "2024",
-    "source": "Biology Medicine & Natural Product Chemistry, 12(2): 681-685",
+    "source": "Biology, Medicine, & Natural Product Chemistry, 12(2): 681-685",
     "url": "https://doi.org/10.14421/biomedich.2023.122.681-685",
     "staff": [
       "godwin-enin"
@@ -833,7 +799,7 @@
   {
     "id": "W4401007197",
     "title": "Impacts of Power Transmission and Distribution on Trace Metals Loads in Soils, Telfairia Occidentalis and Related Human Health Problems in South-South, Nigeria",
-    "authors": "Godwin Asukwo Ebong, Idongesit Bassey Anweting, Inemesit Ndarake Bassey, Edidiong E. Ikpe",
+    "authors": "Godwin Asukwo Ebong, Idongesit Bassey Anweting, Inemesit Ndarake Bassey, Edidiong Emmanuel Ikpe",
     "year": "2024",
     "source": "Environmental Protection Research: 104-127",
     "url": "https://doi.org/10.37256/epr.4220244422",
@@ -862,28 +828,6 @@
     "staff": [
       "basil-ita",
       "godwin-enin"
-    ]
-  },
-  {
-    "id": "W4402492169",
-    "title": "Application of the Langmuir and Freundlich equations for the removal of Cd2++ and Pb2+ ions by adsorption on to natural clay minerals",
-    "authors": "Ini Udofia Umoren, S. U. Sunday, Solomon E. Shaibu",
-    "year": "2024",
-    "source": "World Journal of Applied Science & Technology, 15(2): 267-274",
-    "url": "https://doi.org/10.4314/wojast.v15i2.17",
-    "staff": [
-      "solomon-shaibu"
-    ]
-  },
-  {
-    "id": "W4402492724",
-    "title": "Transfer factors of 40k, 232th and 238u from soil to cassava system from farmlands in selected parts of Akwa Ibom State, Nigeria",
-    "authors": "Alice Bassey Nyong, E. B. Umoren, Dianabasi Nkereuwem Akpan, E. E. Ekott, Godwin Asukwo Ebong, I. E. Essien",
-    "year": "2024",
-    "source": "World Journal of Applied Science & Technology, 15(2)",
-    "url": "https://doi.org/10.4314/wojast.v15i2.5",
-    "staff": [
-      "godwin-ebong"
     ]
   },
   {
@@ -969,7 +913,7 @@
   {
     "id": "W4406132367",
     "title": "Preparation and Characterization of Ink from Hibiscus sabdariffa, Curcuma longa and Sorghum vulgare",
-    "authors": "Idara U. Ntuen, Aniekan Effiong Akpakpan, Godwin Ndarake Enin, Iniobong Sylvester Enengedi, Emaime J. Uwanta, Edet W. Nsi, Itoro Esiet Udo, Edidiong E. Ikpe, U. D. Akpabio",
+    "authors": "Idara U. Ntuen, Aniekan Effiong Akpakpan, Godwin Ndarake Enin, Iniobong Sylvester Enengedi, Emaime Jimmy Uwanta, Edet W. Nsi, Itoro Esiet Udo, Edidiong Emmanuel Ikpe, U. D. Akpabio",
     "year": "2024",
     "source": "Nepal Journal of Biotechnology, 12(2): 183-193",
     "url": "https://doi.org/10.54796/njb.v12i2.333",
@@ -989,9 +933,20 @@
     ]
   },
   {
+    "id": "W4407581248",
+    "title": "Broad-Based Assessment Of Water Pollution Level And Land Degradation At The Vicinity Of Ibeno Beach In Akwa Ibom State, Nigeria",
+    "authors": "U E Udoh, Anthony Paul Udoh, Imaobong Inyang Udousoro, K A Uchua",
+    "year": "2024",
+    "source": "Nigerian Journal of Chemical Research, 29(2): 073-098",
+    "url": "https://doi.org/10.4314/njcr.v29i2.2",
+    "staff": [
+      "imaobong-udousoro"
+    ]
+  },
+  {
     "id": "W4408078008",
     "title": "Zinc nanocomposite from Cola acumulata husk extract: Synthesis, characterization and formulation into oilfield scale inhibitors",
-    "authors": "Idongesit Afa, Ekemini B. Ituen, Itoro Udoh, Atim Sunday Johnson, Ekpo Bassey, Samuel Eduok, Aniekan Akpan",
+    "authors": "Idongesit Afa, Ekemini B. Ituen, Itoro Udoh, Atim Sunday Johnson, Ekpo Bassey, Samuel I. Eduok, Aniekan Akpan",
     "year": "2024",
     "source": "Journal of Materials & Environmental Sustainability Research, 4(4): 13-20",
     "url": "https://doi.org/10.55455/jmesr.2024.012",
@@ -1001,9 +956,43 @@
     ]
   },
   {
+    "id": "W4408113466",
+    "title": "Eco-Friendly Synthesis and Characterization of Silver and Zinc Nanoparticles Using Aqueous Extract from the Bark of Antiaris toxicaria",
+    "authors": "Thomas Ndidi Asiwe, Idongesit Bassey Anweting, Atim Sunday Johnson, Nzikahyel Simon, Solomon E. Shaibu",
+    "year": "2024",
+    "source": "Communication in Physical Sciences, 12(1): 149-161",
+    "url": "https://doi.org/10.4314/cps.v12i1.12",
+    "staff": [
+      "atim-johnson",
+      "solomon-shaibu"
+    ]
+  },
+  {
+    "id": "W4410542203",
+    "title": "Herbal tea from processed leaves of Justicia secunda (blood leaves): Effects of drying temperature and brew conditions on total soluble solids, phenolic contents, and antioxidant capacity",
+    "authors": "Emmanuel E. Essien, V.A. Asanwana",
+    "year": "2024",
+    "source": "World Journal of Applied Science & Technology, 16(1): 57-61",
+    "url": "https://doi.org/10.4314/wojast.v16i1.57",
+    "staff": [
+      "emmanuel-essien"
+    ]
+  },
+  {
+    "id": "W4410542220",
+    "title": "Characterization of toxic metals and flame retardants in printed circuit boards from electronic waste",
+    "authors": "Solomon Chiemela Onuchukwu, Imaobong Inyang Udousoro, Ini Udofia Umoren",
+    "year": "2024",
+    "source": "World Journal of Applied Science & Technology, 16(1): 10-17",
+    "url": "https://doi.org/10.4314/wojast.v16i1.10",
+    "staff": [
+      "imaobong-udousoro"
+    ]
+  },
+  {
     "id": "W4415812933",
     "title": "Evaluation of antioxidant, antidiabetic and bioactive compounds in polyphenol-rich stem bark extract and fractions of Averrhoa carambola",
-    "authors": "Godwin Ndarake Enin",
+    "authors": "Godwin Ndarake Enin, Uduak Nicholas Umanah, Basil Nse Ita, Ubong Okon Jeremiah, Oguche Anne Divine, Bassey Sunday Antia, Paul Sunday Thomas, Jude Efiom Okokon",
     "year": "2024",
     "source": "Journal of Ethnopharmacology and Toxicology, 2(2): 27-43",
     "url": "https://doi.org/10.37446/jet/rsa/2.2.2024.27-43",
@@ -1070,22 +1059,11 @@
     ]
   },
   {
-    "id": "W4381614749",
-    "title": "Amino acids, fatty acids and mineral elements composition of Roystonea regia and Ptychosperma macarthurii palm kernels",
-    "authors": "Emmanuel E. Essien, Bassey S. Antia, Enobong Mfon David, A.U. Solomon",
-    "year": "2023",
-    "source": "World Journal of Applied Science & Technology, 14(1b): 94-96",
-    "url": "https://doi.org/10.4314/wojast.v14i1b.94",
-    "staff": [
-      "emmanuel-essien"
-    ]
-  },
-  {
     "id": "W4382135086",
     "title": "Relationship between traffic density, metal accumulation, pollution status, and human health problems in adjoining soils and vegetables within the South-South Region of Nigeria",
     "authors": "Godwin Asukwo Ebong, Helen Solomon Etuk, Idongesit Bassey Anweting, Anietie Ekong Ekot, Aniefiok Effiong Ite",
     "year": "2023",
-    "source": "International Journal of Environment Agriculture and Biotechnology, 8(3): 065-079",
+    "source": "International Journal of Environment, Agriculture and Biotechnology, 8(3): 065-079",
     "url": "https://doi.org/10.22161/ijeab.83.8",
     "staff": [
       "godwin-ebong"
@@ -1183,7 +1161,7 @@
   {
     "id": "W4389205444",
     "title": "In vitro antioxidant activity and hypoglycemic efficacy of the leaf, stem, and rhizome extracts of Costus igneus nak (Costaceae) in Alloxan Induced Diabetic Rats",
-    "authors": "Ime Robert Ekanem, Bassey S. Antia, Emmanuel E. Essien, Paul S. Thomas",
+    "authors": "Ime Robert Ekanem, Bassey S. Antia, Emmanuel E. Essien, Paul Sunday Thomas",
     "year": "2023",
     "source": "World Journal of Applied Science & Technology, 15(1): 98-103",
     "url": "https://doi.org/10.4314/wojast.v15i1.98",
@@ -1248,6 +1226,28 @@
     ]
   },
   {
+    "id": "W4402492169",
+    "title": "Application of the Langmuir and Freundlich equations for the removal of Cd2++ and Pb2+ ions by adsorption on to natural clay minerals",
+    "authors": "Ini Udofia Umoren, S. U. Sunday, Solomon E. Shaibu",
+    "year": "2023",
+    "source": "World Journal of Applied Science & Technology, 15(2): 267-274",
+    "url": "https://doi.org/10.4314/wojast.v15i2.17",
+    "staff": [
+      "solomon-shaibu"
+    ]
+  },
+  {
+    "id": "W4402492724",
+    "title": "Transfer factors of 40k, 232th and 238u from soil to cassava system from farmlands in selected parts of Akwa Ibom State, Nigeria",
+    "authors": "Alice Bassey Nyong, E. B. Umoren, Dianabasi Nkereuwem Akpan, E. E. Ekott, Godwin Asukwo Ebong, I. E. Essien",
+    "year": "2023",
+    "source": "World Journal of Applied Science & Technology, 15(2)",
+    "url": "https://doi.org/10.4314/wojast.v15i2.5",
+    "staff": [
+      "godwin-ebong"
+    ]
+  },
+  {
     "id": "W4206470188",
     "title": "Laboratory evaluation of modified cashew nut shell liquid as oilfield wax inhibitors and flow improvers for waxy crude oils",
     "authors": "William Iheanyi Eke, Ekemini B. Ituen, Lin Yuanhua, Onyewuchi Emmanuel Akaranta",
@@ -1285,7 +1285,7 @@
   {
     "id": "W4224298707",
     "title": "Screening of bio-derived surfactants for soil washing of PAHs: effects of substrate sources and trace metals distribution",
-    "authors": "Nnanake‐Abasi O. Offiong, Godwin James Udo, Edu Inam, Akanimo N. Ekanem, Joachim J. Awaka-Ama, Emaime J. Uwanta, Jun Dong",
+    "authors": "Nnanake‐Abasi O. Offiong, Godwin James Udo, Edu Inam, Akanimo N. Ekanem, Joachim J. Awaka-Ama, Emaime Jimmy Uwanta, Jun Chao Dong",
     "year": "2022",
     "source": "Environmental Engineering Research, 28(2): 210502-0",
     "url": "https://doi.org/10.4491/eer.2021.502",
@@ -1318,7 +1318,7 @@
   {
     "id": "W4281728118",
     "title": "Isolation of a pentacyclic triterpenoid from the antiplasmodial bioactive fraction of Nauclea latifolia (Sm) roots",
-    "authors": "Edet Effiong Asanga, Godwin Oju Igile, Olorunfemi Abraham Eseyin, Patrick Ekong Ebong, Emmanuel E. Essien, Paul S. Thomas, Ekarika C. Johnson",
+    "authors": "Edet Effiong Asanga, Godwin Oju Igile, Olorunfemi Abraham Eseyin, Patrick Ekong Ebong, Emmanuel E. Essien, Paul Sunday Thomas, Ekarika C. Johnson",
     "year": "2022",
     "source": "Tropical Journal of Pharmaceutical Research, 21(3): 611-618",
     "url": "https://doi.org/10.4314/tjpr.v21i3.22",
@@ -1418,6 +1418,17 @@
     ]
   },
   {
+    "id": "W4381614749",
+    "title": "Amino acids, fatty acids and mineral elements composition of Roystonea regia and Ptychosperma macarthurii palm kernels",
+    "authors": "Emmanuel E. Essien, Bassey S. Antia, Enobong Mfon David, A.U. Solomon",
+    "year": "2022",
+    "source": "World Journal of Applied Science & Technology, 14(1b): 94-96",
+    "url": "https://doi.org/10.4314/wojast.v14i1b.94",
+    "staff": [
+      "emmanuel-essien"
+    ]
+  },
+  {
     "id": "orcid-101168167",
     "title": "Quantum and Electrochemical Studies of Corrosion Inhibition Impact on Industrial Structural Steel (E410) by Expired Amiloride Drug in 0.5 M Solutions of HCl, H2SO4 and NaHCO3",
     "authors": "",
@@ -1431,7 +1442,7 @@
   {
     "id": "W3114587189",
     "title": "Isolation and characterization of anti-inflammatory and analgesic compounds from Uapaca staudtii Pax (Phyllanthaceae) stem bark",
-    "authors": "Paul S. Thomas, Emmanuel E. Essien, Anwanabasi E. Udoh, Bright Archibong, Ofonasaha Akpan, Emediong Etukudo, Marinella De Leo, Olorunfemi Abraham Eseyin, Guido Flamini, Kola’ K. Ajibesin",
+    "authors": "Paul Sunday Thomas, Emmanuel E. Essien, Anwanabasi E. Udoh, Bright Archibong, Ofonasaha Akpan, Emediong Etukudo, Marinella De Leo, Olorunfemi Abraham Eseyin, Guido Flamini, Kola’ K. Ajibesin",
     "year": "2021",
     "source": "Journal of Ethnopharmacology, 269: 113737",
     "url": "https://doi.org/10.1016/j.jep.2020.113737",
@@ -1442,7 +1453,7 @@
   {
     "id": "W3126002257",
     "title": "Chemical Composition of Dillenia indica Fruit and Adonidia merrillii Floral Volatile Metabolites",
-    "authors": "Ekpeno J Nkop, Emmanuel E. Essien, Paul S. Thomas, Guido Flamini",
+    "authors": "Ekpeno J Nkop, Emmanuel E. Essien, Paul Sunday Thomas, Guido Flamini",
     "year": "2021",
     "source": "Chemistry of Natural Compounds, 57(1): 177-179",
     "url": "https://doi.org/10.1007/s10600-021-03312-2",
@@ -1475,7 +1486,7 @@
   {
     "id": "W3138903292",
     "title": "Isolation and characterization of bioactive xanthones from Hippocratea africana (Willd.)Loes.ex Engl. (Celastraceae)",
-    "authors": "Uwemedimo Francis Umoh, Paul S. Thomas, Emmanuel E. Essien, Jude Efiom Okokon, Marinella De Leo, Kola’ K. Ajibesin, Guido Flamini, Olorunfemi Abraham Eseyin",
+    "authors": "Uwemedimo Francis Umoh, Paul Sunday Thomas, Emmanuel E. Essien, Jude Efiom Okokon, Marinella De Leo, Kola’ K. Ajibesin, Guido Flamini, Olorunfemi Abraham Eseyin",
     "year": "2021",
     "source": "Journal of Ethnopharmacology, 280: 114031",
     "url": "https://doi.org/10.1016/j.jep.2021.114031",
@@ -1508,7 +1519,7 @@
   {
     "id": "W3155832355",
     "title": "Isolation and characterization of 5-hydroxymethylfurfural, antiglycation, antihyperglycaemic, antioxidant, and cytotoxic effects of Garcinia kola Heckel roots extract and fractions",
-    "authors": "Emmanuel E. Essien, Paul S. Thomas, Ime Robert Ekanem, Muhammad Iqbal Choudhary",
+    "authors": "Emmanuel E. Essien, Paul Sunday Thomas, Ime Robert Ekanem, Muhammad Iqbal Choudhary",
     "year": "2021",
     "source": "South African Journal of Botany, 140: 62-67",
     "url": "https://doi.org/10.1016/j.sajb.2021.03.037",
@@ -1530,7 +1541,7 @@
   {
     "id": "W3166181061",
     "title": "Green synthesis and anticorrosion effect of Allium cepa peels extract-silver nanoparticles composite in simulated oilfield pickling solution",
-    "authors": "Ekemini B. Ituen, Ambrish Singh, Lin Yuanhua, Onyewuchi Emmanuel Akaranta",
+    "authors": "Ekemini B. Ituen, Ambrish Singh, Yuanhua Lin, Onyewuchi Emmanuel Akaranta",
     "year": "2021",
     "source": "SN Applied Sciences, 3(6): 679",
     "url": "https://doi.org/10.1007/s42452-021-04670-w",
@@ -1541,7 +1552,7 @@
   {
     "id": "W3171178509",
     "title": "In vitro and computational studies on the antiglycation activity of compounds isolated from antidiabetic Tetracera alnifolia stem bark",
-    "authors": "Kelly Oriakhi, Collins U. Ibeji, Emmanuel E. Essien, Nkeiruka Eluehike, Kissinger Orumwensodia, Patrick Ojeifo Uadia, Muhammad Iqbal Choudhary",
+    "authors": "Kelly Oriakhi, Collins Ugochukwu Ibeji, Emmanuel E. Essien, Nkeiruka Eluehike, Kissinger Orumwensodia, Patrick Ojeifo Uadia, Muhammad Iqbal Choudhary",
     "year": "2021",
     "source": "Journal of Biomolecular Structure and Dynamics, 40(20): 9742-9751",
     "url": "https://doi.org/10.1080/07391102.2021.1934542",
@@ -1552,7 +1563,7 @@
   {
     "id": "W3172210079",
     "title": "Multifunctional silver nanocomposite: A potential material for antiscaling, antimicrobial and anticorrosive applications",
-    "authors": "Ekemini B. Ituen, Lin Yuanhua, Chandrabhan Verma, Akram M. Alfantazi, Onyewuchi Emmanuel Akaranta, Eno Effiong Ebenso",
+    "authors": "Ekemini B. Ituen, Yuanhua Lin, Chandrabhan Verma, Akram M. Alfantazi, Onyewuchi Emmanuel Akaranta, Eno Effiong Ebenso",
     "year": "2021",
     "source": "JCIS Open, 3: 100012",
     "url": "https://doi.org/10.1016/j.jciso.2021.100012",
@@ -1575,7 +1586,7 @@
   {
     "id": "W3176170233",
     "title": "Neodymium (III) and Samarium (III) Complexes of 2, 2′- ((1E, 1′E) - (1, 2- Phenylenebis(Azanlylidene) bis(Methanylylidene)) DiphenolLigand: Synthesis, Characterization and Biological Activity",
-    "authors": "Emaime J. Uwanta, Pius Onyeoziri Ukoha, E. J. Ukpong, Atim Sunday Johnson",
+    "authors": "Emaime Jimmy Uwanta, Pius Onyeoziri Ukoha, E. J. Ukpong, Atim Sunday Johnson",
     "year": "2021",
     "source": "Oriental Journal Of Chemistry, 37(3): 575-582",
     "url": "https://doi.org/10.13005/ojc/370308",
@@ -1654,7 +1665,7 @@
   {
     "id": "W4200435224",
     "title": "In vitro antioxidant and antifungal activities of Rhizophora racemosa G.F.W. Mey. stem bark extracts",
-    "authors": "Basil Ita, Samuel Eduok",
+    "authors": "Basil Ita, Samuel I. Eduok",
     "year": "2021",
     "source": "Scientific African, 15: e01091",
     "url": "https://doi.org/10.1016/j.sciaf.2021.e01091",
@@ -1830,7 +1841,7 @@
   {
     "id": "W3028659483",
     "title": "Impact of Zinc Oxide Nanoparticles Amended Organic Manure on Arachis hypogaea Growth Response and Rhizosphere Bacterial Community",
-    "authors": "Progress Oghenerume, Samuel Eduok, Basil Ita, Ofonime U. M. John, Inemesit Basssy",
+    "authors": "Progress Oghenerume, Samuel I. Eduok, Basil Ita, Ofonime U. M. John, Inemesit Basssy",
     "year": "2020",
     "source": "International Journal of Plant & Soil Science, 32(5): 24-35",
     "url": "https://doi.org/10.9734/ijpss/2020/v32i530279",
@@ -1896,7 +1907,7 @@
   {
     "id": "W3046288078",
     "title": "Antioxidant and Antibacterial Activity of Alkaloid Fractions of Tristemma hirtum P. Beauv",
-    "authors": "Basil Ita, Samuel Eduok",
+    "authors": "Basil Ita, Samuel I. Eduok",
     "year": "2020",
     "source": "Tropical Journal of Natural Product Research, 4(4): 179-184",
     "url": "https://doi.org/10.26538/tjnpr/v4i4.10",
@@ -1929,7 +1940,7 @@
   {
     "id": "W3048813270",
     "title": "Influence of Zinc Oxide Nanoparticles on Soil Physicochemical Properties and Arachis hypogea Rhizosphere Microbial Community",
-    "authors": "Progress Oghenerume, Samuel Eduok, Basil Ita, Ofonime U. M. John, Inemesit Ndarake Bassey",
+    "authors": "Progress Oghenerume, Samuel I. Eduok, Basil Ita, Ofonime U. M. John, Inemesit Ndarake Bassey",
     "year": "2020",
     "source": "International Journal of Plant & Soil Science, 32(8): 88-100",
     "url": "https://doi.org/10.9734/ijpss/2020/v32i830333",
@@ -1951,7 +1962,7 @@
   {
     "id": "W3082814115",
     "title": "Inhibition of Acid and Bio-corrosion of Pipeline Steel Using Tabersonine: Experimental, DFT and Molecular Dynamics Simulations Approaches",
-    "authors": "Ekemini B. Ituen, Victor Nkereuwem Mkpenie, Ekere Ekemini, Samuel Eduok, Lin Yuanhua, Onyewuchi Emmanuel Akaranta",
+    "authors": "Ekemini B. Ituen, Victor Nkereuwem Mkpenie, Ekere Ekemini, Samuel I. Eduok, Lin Yuanhua, Onyewuchi Emmanuel Akaranta",
     "year": "2020",
     "source": "Journal of Bio- and Tribo-Corrosion, 6(4): 118",
     "url": "https://doi.org/10.1007/s40735-020-00405-3",
@@ -2015,22 +2026,11 @@
     ]
   },
   {
-    "id": "W2924139674",
-    "title": "Isolation and characterization of antioxidant constituents of the fruit of Telfairia occidentalis Hook F (Cucurbitaceae)",
-    "authors": "Olorunfemi Abraham Eseyin, Uduak Benedict, Paul S. Thomas, Iweh Etim, Emmanuel E. Essien, Ekarika C. Johnson, Aniekan Stephen Ebong, Zubaid Munavvar, Ashfaq Ahmad, Sheryar Afzal, Ukeme Akpan",
-    "year": "2019",
-    "source": "Tropical Journal of Pharmaceutical Research, 17(10): 1953-1960",
-    "url": "https://doi.org/10.4314/tjpr.v17i10.9",
-    "staff": [
-      "emmanuel-essien"
-    ]
-  },
-  {
     "id": "W2929500856",
     "title": "Ecotoxicological status and risk assessment of heavy metals in municipal solid wastes dumpsite impacted soil in Nigeria",
     "authors": "Joseph P. Essien, Edu Inam, Donald I. Ikpe, Godwin E. Udofia, Nsikak U. Benson",
     "year": "2019",
-    "source": "Environmental Nanotechnology Monitoring & Management, 11: 100215",
+    "source": "Environmental Nanotechnology, Monitoring & Management, 11: 100215",
     "url": "https://doi.org/10.1016/j.enmm.2019.100215",
     "staff": [
       "edu-inam"
@@ -2039,7 +2039,7 @@
   {
     "id": "W2936902317",
     "title": "Composition of Volatile Oils from Duranta repens Leaves and Fruits",
-    "authors": "Paul S. Thomas, Emmanuel E. Essien, Roberta Ascrizzi, Guido Flamini",
+    "authors": "Paul Sunday Thomas, Emmanuel E. Essien, Roberta Ascrizzi, Guido Flamini",
     "year": "2019",
     "source": "Chemistry of Natural Compounds, 55(2): 359-360",
     "url": "https://doi.org/10.1007/s10600-019-02690-y",
@@ -2129,7 +2129,7 @@
     "title": "Corrosion inhibition of X80 steel in simulated acid wash solution using glutathione and its blends: Experimental and theoretical studies",
     "authors": "Ekemini B. Ituen, Victor Nkereuwem Mkpenie, Ekere Ekemini",
     "year": "2019",
-    "source": "Colloids and Surfaces A Physicochemical and Engineering Aspects, 578: 123597",
+    "source": "Colloids and Surfaces A: Physicochemical and Engineering Aspects, 578: 123597",
     "url": "https://doi.org/10.1016/j.colsurfa.2019.123597",
     "staff": [
       "ekemini-ituen"
@@ -2292,7 +2292,7 @@
   {
     "id": "W2789315874",
     "title": "Senna occidentalis (L.) Link and Senna hirsuta (L.) H. S. Irwin & Barneby: constituents of fruit essential oils and antimicrobial activity",
-    "authors": "Emmanuel E. Essien, Paul S. Thomas, Roberta Ascrizzi, William N. Setzer, Guido Flamini",
+    "authors": "Emmanuel E. Essien, Paul Sunday Thomas, Roberta Ascrizzi, William N. Setzer, Guido Flamini",
     "year": "2018",
     "source": "Natural Product Research, 33(11): 1637-1640",
     "url": "https://doi.org/10.1080/14786419.2018.1425842",
@@ -2337,7 +2337,7 @@
   {
     "id": "W2807966372",
     "title": "Enhanced Biogas Production From Anaerobic Co-digestion of Lignocellulosic Biomass and Poultry Feces Using Source Separated Human Urine as Buffering Agent",
-    "authors": "Samuel Eduok, Ofonime U. M. John, Basil Ita, Edidiong Inyang, Frédéric Coulon",
+    "authors": "Samuel I. Eduok, Ofonime U. M. John, Basil Ita, Edidiong Inyang, Frédéric Coulon",
     "year": "2018",
     "source": "Frontiers in Environmental Science, 6: 67",
     "url": "https://doi.org/10.3389/fenvs.2018.00067",
@@ -2371,7 +2371,7 @@
   {
     "id": "W2900258617",
     "title": "Influence of Abattoir Wastes on Soil Microbial and Physicochemical Properties",
-    "authors": "Emmanuel Udo Dan, Opeyemi K. Fatunla, Solomon E. Shaibu",
+    "authors": "Emmanuel Udo Dan, Kayode Fatunla, Solomon E. Shaibu",
     "year": "2018",
     "source": "Asian Journal of Chemical Sciences, 5(1): 1-17",
     "url": "https://doi.org/10.9734/ajocs/2018/44094",
@@ -2382,7 +2382,7 @@
   {
     "id": "W2901168333",
     "title": "Antiglycation, antioxidant, and cytotoxic activities of Uvaria chamae root and essential oil composition",
-    "authors": "Paul S. Thomas, Emmanuel E. Essien",
+    "authors": "Paul Sunday Thomas, Emmanuel E. Essien",
     "year": "2018",
     "source": "Natural Product Research, 34(6): 880-883",
     "url": "https://doi.org/10.1080/14786419.2018.1504048",
@@ -2393,7 +2393,7 @@
   {
     "id": "W2902022901",
     "title": "Chemical Characterisation of Sludge Generated from Water Treatment Plants (WTPs) in Nigeria",
-    "authors": "Emmanuel Udo Dan, Edu Inam, Opeyemi K. Fatunla, Joseph P. Essien, A. Odon, Shenghong Kang, Kirk Taylor Semple",
+    "authors": "Emmanuel Udo Dan, Edu Inam, Kayode Fatunla, Joseph P. Essien, A. Odon, Shenghong Kang, Kirk Taylor Semple",
     "year": "2018",
     "source": "Journal of Chemical Society of Nigeria, 43(4)",
     "url": "https://www.africaneditors.org/journal/JCSN/full-text-pdf/02316-84888",
@@ -2410,6 +2410,17 @@
     "url": "https://doi.org/10.1016/j.petrol.2018.12.011",
     "staff": [
       "ekemini-ituen"
+    ]
+  },
+  {
+    "id": "W2924139674",
+    "title": "Isolation and characterization of antioxidant constituents of the fruit of Telfairia occidentalis Hook F (Cucurbitaceae)",
+    "authors": "Olorunfemi Abraham Eseyin, Uduak Benedict, Paul Sunday Thomas, Iweh Etim, Emmanuel E. Essien, Ekarika C. Johnson, Aniekan Stephen Ebong, Zubaid Munavvar, Ashfaq Ahmad, Sheryar Afzal, Ukeme Akpan",
+    "year": "2018",
+    "source": "Tropical Journal of Pharmaceutical Research, 17(10): 1953-1960",
+    "url": "https://doi.org/10.4314/tjpr.v17i10.9",
+    "staff": [
+      "emmanuel-essien"
     ]
   },
   {
@@ -2437,7 +2448,7 @@
   {
     "id": "W3082083345",
     "title": "Toxicity, hypoglycemic and antioxidant potentials of Massularia acuminata Stem",
-    "authors": "Emmanuel E. Essien, Paul S. Thomas",
+    "authors": "Emmanuel E. Essien, Paul Sunday Thomas",
     "year": "2018",
     "source": "Journal of Pharmacognosy and Phytochemistry, 7(5): 1222-1226",
     "url": "https://www.phytojournal.com/archives/2018/vol7issue5/PartV/7-4-309-869.pdf",
@@ -2525,7 +2536,7 @@
   {
     "id": "W2609683367",
     "title": "Eryngium foetidum L. Essential Oils: Chemical Composition and Antioxidant Capacity",
-    "authors": "Paul S. Thomas, Emmanuel E. Essien, Samuel Ntuk, Muhammad Iqbal Choudhary",
+    "authors": "Paul Sunday Thomas, Emmanuel E. Essien, Samuel Ntuk, Muhammad Iqbal Choudhary",
     "year": "2017",
     "source": "Medicines, 4(2): 24",
     "url": "https://doi.org/10.3390/medicines4020024",
@@ -2571,7 +2582,7 @@
     "title": "Inhibition of Steel Corrosion in Simulated Oilfield Acidizing Medium Using Metallic Soap from Local Biomaterial",
     "authors": "Ekemini B. Ituen, James Asuquo, Edidiong A. Essien",
     "year": "2017",
-    "source": "International Journal of Oil Gas and Coal Engineering, 5(6): 158-166",
+    "source": "International Journal of Oil, Gas and Coal Engineering, 5(6): 158-166",
     "url": "https://doi.org/10.11648/j.ogce.20170506.16",
     "staff": [
       "ekemini-ituen"
@@ -2591,7 +2602,7 @@
   {
     "id": "W2613154530",
     "title": "Characterization and Antioxidant Activity of Volatile Constituents from Different Parts of Aframomum danielli (Hook) K. Schum",
-    "authors": "Emmanuel E. Essien, Paul S. Thomas, Kelly Oriakhi, Muhammad Iqbal Choudhary",
+    "authors": "Emmanuel E. Essien, Paul Sunday Thomas, Kelly Oriakhi, Muhammad Iqbal Choudhary",
     "year": "2017",
     "source": "Medicines, 4(2): 29",
     "url": "https://doi.org/10.3390/medicines4020029",
@@ -2624,7 +2635,7 @@
   {
     "id": "W2730046209",
     "title": "Radical Scavenging Activity of Edible Fungal Sporocarp Extracts from the Niger Delta Region of Nigeria",
-    "authors": "Basil Ita, Samuel Eduok",
+    "authors": "Basil Ita, Samuel I. Eduok",
     "year": "2017",
     "source": "International Journal of Pharmacognosy and Phytochemical Research, 9(4)",
     "url": "https://doi.org/10.25258/phyto.v9i4.8119",
@@ -2646,7 +2657,7 @@
   {
     "id": "W2747832760",
     "title": "Aroma Profile of Essential Oils of Solenostemon monostachyus P. Beauv from Nigeria",
-    "authors": "Emmanuel E. Essien, Paul S. Thomas, Muhammad Iqbal Choudhary",
+    "authors": "Emmanuel E. Essien, Paul Sunday Thomas, Muhammad Iqbal Choudhary",
     "year": "2017",
     "source": "Pharmaceutical and Biosciences Journal: 34-37",
     "url": "https://doi.org/10.20510/ukjpb/5/i2/155979",
@@ -3254,7 +3265,7 @@
   {
     "id": "W2743086543",
     "title": "Phytochemical Composition, Antimicrobial and Antioxidant Activities of Leaves and Tubers of Three Caladium Species",
-    "authors": "Emmanuel E. Essien, Imo E. Jacob, Paul S. Thomas",
+    "authors": "Emmanuel E. Essien, Imo E. Jacob, Paul Sunday Thomas",
     "year": "2015",
     "source": "International Journal of Medicinal Plants and Natural Products, 1(2): 24-30",
     "url": "https://www.arcjournals.org/pdfs/ijmpnp/v1-i2/6.pdf",
@@ -3311,7 +3322,7 @@
     "title": "Transfer of metals from soil to Cucumis sativus fruit and possible health risk assessment under actual field condition",
     "authors": "Imaobong Inyang Udousoro, ME Essien",
     "year": "2015",
-    "source": "African Journal of Food Agriculture Nutrition and Development, 15(70): 10077-10098",
+    "source": "African Journal of Food, Agriculture, Nutrition and Development, 15(70): 10077-10098",
     "url": "https://doi.org/10.18697/ajfand.70.15265",
     "staff": [
       "imaobong-udousoro"
@@ -3353,7 +3364,7 @@
   {
     "id": "W2044232396",
     "title": "A Comparative Study of the Adsorption of Methylene Blue onto Synthesized Nanoscale Zero-Valent Iron-Bamboo and Manganese-Bamboo Composites",
-    "authors": "Solomon E. Shaibu, Folahan A. Adekola, Halimat I. Adegoke, Olushola S. Ayanda",
+    "authors": "Solomon E. Shaibu, Folahan Amoo Adekola, Halimat I. Adegoke, Olushola S. Ayanda",
     "year": "2014",
     "source": "Materials, 7(6): 4493-4507",
     "url": "https://doi.org/10.3390/ma7064493",
@@ -3850,7 +3861,7 @@
   {
     "id": "W3155418772",
     "title": "Survey of some heavy metal concentrations in selected soils in South Eastern parts of Nigeria",
-    "authors": "Imaobong Inyang Udousoro, Ini Udofia Umoren, Edidiong Asuquo",
+    "authors": "Imaobong Inyang Udousoro, Ini Udofia Umoren, Edidiong D. Asuquo",
     "year": "2010",
     "source": "Research Explorer (The University of Manchester), 2(2): 139-149",
     "url": "https://research.manchester.ac.uk/en/publications/1b11d7dc-de1d-4fa8-8b48-2873be5f397f",
@@ -3872,7 +3883,7 @@
   {
     "id": "W2012726147",
     "title": "Bacteriological and Polycyclic Aromatic Hydrocarbon Accumulation in Mangrove Oyster (Crassostrea tulipa) from Douglas Creek, Nigeria",
-    "authors": "Samuel Eduok, Godwin Asukwo Ebong, Enenwan Precious Udoinyang, J.N. Njoku, E.A. Eyen",
+    "authors": "Samuel I. Eduok, Godwin Asukwo Ebong, Enenwan Precious Udoinyang, J.N. Njoku, E.A. Eyen",
     "year": "2009",
     "source": "Pakistan Journal of Nutrition, 9(1): 35-42",
     "url": "https://doi.org/10.3923/pjn.2010.35.42",
@@ -3927,7 +3938,7 @@
   {
     "id": "W1565547240",
     "title": "Density Of Hydrocarbonoclastic Bacteria And Polycyclic Aromatic Hydrocarbon Accumulation In Iko River Mangrove Ecosystem, Nigeria",
-    "authors": "Ime R. Udotong, Samuel Eduok, Joseph P. Essien, Basil Ita",
+    "authors": "Ime R. Udotong, Samuel I. Eduok, Joseph P. Essien, Basil Ita",
     "year": "2008",
     "source": "Zenodo (CERN European Organization for Nuclear Research)",
     "url": "https://doi.org/10.5281/zenodo.1077644",
@@ -3971,10 +3982,10 @@
   {
     "id": "W797968797",
     "title": "Physicochemical Properties and Fungitoxicity of the Essential Oil of Citrus medica L. against Groundnut Storage Fungi",
-    "authors": "EP Essien, Joseph P. Essien, Basil Ita",
+    "authors": "EP Essien, Joseph P. Essien, Basil Ita, GODWIN ASUKWO EBONG",
     "year": "2008",
-    "source": "DergiPark, 32(2): 161-164",
-    "url": "https://dergipark.org.tr/tr/pub/tbtkbotany/issue/11805/141124",
+    "source": "Turkish Journal of Botany, 32(2): 161-164",
+    "url": "https://doi.org/10.55730/1300-008x.2016",
     "staff": [
       "basil-ita"
     ]
@@ -4126,7 +4137,7 @@
   {
     "id": "W2139251852",
     "title": "Bioaccumulation Potential of Heavy Metals in Edible Fungal Sporocarps from the Niger Delta Region of Nigeria",
-    "authors": "Basil Ita, Godwin Asukwo Ebong, Joseph P. Essien, Samuel Eduok",
+    "authors": "Basil Ita, Godwin Asukwo Ebong, Joseph P. Essien, Samuel I. Eduok",
     "year": "2007",
     "source": "Pakistan Journal of Nutrition, 7(1): 93-97",
     "url": "https://doi.org/10.3923/pjn.2008.93.97",
@@ -4217,7 +4228,7 @@
     "title": "Volatile constituents from Samanae saman (Jacq.) Merr. Fabaceae",
     "authors": "Isiaka A. Ogunwande, Tameka M. Walker, William N. Setzer, Emmanuel E. Essien",
     "year": "2006",
-    "source": "AFRICAN JOURNAL OF BIOTECHNOLOGY, 5(20): 1890-1893",
+    "source": "African Journal of Biotechnology, 5(20): 1890-1893",
     "url": "https://www.academicjournals.org/article/article1379946153_Ogunwande et al.pdf",
     "staff": [
       "emmanuel-essien"
